@@ -97,11 +97,11 @@ const sGame_PaletteDataset MK2_A_JOHNNYCAGE_PALETTES_P2[] =
 
 const sGame_PaletteDataset MK2_A_JohnnyCage_Effects[] =
 {
-    { L"Shadow Trail", 0x3bf12, 0x3bf92 },
-    { L"Red Shadow Trail", 0x3bf94, 0x3c014 },
-    { L"Forceball", 0x5bb20, 0x5bba0 },
-    { L"Friendship", 0x60b36, 0x60b76 },
-    { L"Babality", 0x60f62, 0x60fda },
+    { L"Shadow Trail",      0x3bf12, 0x3bf92, indexMK2ASprites_JohnnyCage },
+    { L"Red Shadow Trail",  0x3bf94, 0x3c014, indexMK2ASprites_JohnnyCage },
+    { L"Forceball",         0x5bb20, 0x5bba0 },
+    { L"Friendship",        0x60b36, 0x60b76 },
+    { L"Babality",          0x60f62, 0x60fda },
 };
 
 const sGame_PaletteDataset MK2_A_JohnnyCage_StatusEffects[] =
