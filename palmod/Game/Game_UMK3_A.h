@@ -2,8 +2,9 @@
 #include "GameClassByDir.h"
 #include "UMK3_A_DEF.h"
 
-constexpr auto UMK3_A_KNOWN_PALETTE_COUNT = 391;
-constexpr auto UMK3PLUS_A_KNOWN_PALETTE_COUNT = 510;
+constexpr auto UMK3_A_KNOWN_PALETTE_COUNT = 580;
+constexpr auto UMK3PLUS_A_KNOWN_PALETTE_COUNT = 728;
+// Plus the DS count, in Game_UMK3_DS.h.  DS shifts some stuff.
 constexpr auto UMK3_A_LOWEST_LOCATION = 0x13bce;
 
 class CGame_UMK3_A : public CGameClassByDir

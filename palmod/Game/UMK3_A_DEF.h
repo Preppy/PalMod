@@ -1294,12 +1294,12 @@ const sGame_PaletteDataset UMK3_A_Portraits_Normal[] =
     { L"Kabal",             0xb50b6, 0xb51b6, indexUMK3ArcadeSprites_Bonus, 0x10 },
     { L"Motaro",            0xb51b8, 0xb52b8, indexUMK3ArcadeSprites_Bonus, 0x16 },
     { L"Shao Kahn",         0xb52ba, 0xb53ba, indexUMK3ArcadeSprites_Bonus, 0x1c },
-    { L"Smoke/Dragon Icons", 0xb543c, 0xb563c, indexUMK3ArcadeSprites_Bonus, 0x22 },
+    { L"Smoke/Dragon Icons", 0xb543c, 0xb563a, indexUMK3ArcadeSprites_Bonus, 0x22 },
     { L"Ermac",             0xb6e78, 0xb6f78, indexUMK3ArcadeSprites_Bonus, 0x0d },
     { L"Reptile",           0xb6f7a, 0xb707a, indexUMK3ArcadeSprites_Bonus, 0x18 },
     { L"Classic Sub-Zero",  0xb707c, 0xb717c, indexUMK3ArcadeSprites_Bonus, 0x0a },
     { L"Jade",              0xb717e, 0xb727e, indexUMK3ArcadeSprites_Bonus, 0x0e },
-    { L"Mileena",           0xb7280, 0xb7380, indexUMK3ArcadeSprites_Bonus, 0x15 },
+    { L"Mileena",           0xb7280, 0xb737e, indexUMK3ArcadeSprites_Bonus, 0x15 },
     { L"Kitana",            0xb7380, 0xb747e, indexUMK3ArcadeSprites_Bonus, 0x12 },
     { L"Scorpion",          0xb7480, 0xb7580, indexUMK3ArcadeSprites_Bonus, 0x19 },
     { L"Endurance 1",       0xb7610, 0xb7690, indexUMK3ArcadeSprites_Bonus, 0x0c },
@@ -1311,10 +1311,10 @@ const sGame_PaletteDataset UMK3_A_Portraits_Normal[] =
 
 const sGame_PaletteDataset UMK3_A_Portraits_Faded[] =
 {
-    { L"Smoke/Dragon Icons", 0x4ec64, 0x4ee64, indexUMK3ArcadeSprites_Bonus, 0x22 },
+    { L"Smoke/Dragon Icons", 0x4ec64, 0x4ee62, indexUMK3ArcadeSprites_Bonus, 0x22 },
     { L"Scorpion",          0x4ee66, 0x4ef66, indexUMK3ArcadeSprites_Bonus, 0x19 },
     { L"Kitana",            0x4ef68, 0x4f066, indexUMK3ArcadeSprites_Bonus, 0x12 },
-    { L"Mileena",           0x4f06a, 0x4f16a, indexUMK3ArcadeSprites_Bonus, 0x15 },
+    { L"Mileena",           0x4f06a, 0x4f168, indexUMK3ArcadeSprites_Bonus, 0x15 },
     { L"Jade",              0x4f16c, 0x4f26c, indexUMK3ArcadeSprites_Bonus, 0x0e },
     { L"Classic Sub-Zero",  0x4f26e, 0x4f36e, indexUMK3ArcadeSprites_Bonus, 0x0a },
     { L"Reptile",           0x4f370, 0x4f470, indexUMK3ArcadeSprites_Bonus, 0x18 },
@@ -1361,15 +1361,13 @@ const sGame_PaletteDataset UMK3_A_Backgrounds_OptionSelect[] =
     { L"Option Select 4/4", 0xa6c02, 0xa6c82, indexUMK3ArcadeSprites_Stages, 0x08 },
 };
 
-const sGame_PaletteDataset UMK3_A_Backgrounds_TowerSelectTheBridge[] =
+const sGame_PaletteDataset UMK3_A_Backgrounds_TowerSelectExtras[] =
 {
-    { L"Palette 1/4",                   0xa6f28, 0xa6fa8 },
-    { L"Palette 2/4",                   0xa6faa, 0xa702a },
-    { L"Palette 3/4",                   0xa7140, 0xa71c0 },
-    { L"Palette 4/4",                   0xa71c2, 0xa7242 },
-    { L"Tower Select Pillars",          0xb60e6, 0xb6164 },
-    { L"Tower Select Pillars Flash",    0x51210, 0x5128e },
-    { L"Tower Select Pillar Flooring",  0xb626a, 0xb62ea },
+    { L"Flooring",                      0xa7140, 0xa71c0 },
+    { L"Background Pillars",            0xa71c2, 0xa7242 },
+    { L"Selectable Pillars",            0xb60e6, 0xb6164 },
+    { L"Selectable Pillars Flash",      0x51210, 0x5128e },
+    { L"Selectable Pillars Flooring",   0xb626a, 0xb62e8 },
 };
 
 const sGame_PaletteDataset UMK3_A_Backgrounds_ContinueScreen[] =
@@ -1379,10 +1377,10 @@ const sGame_PaletteDataset UMK3_A_Backgrounds_ContinueScreen[] =
 
 const sGame_PaletteDataset UMK3_A_Backgrounds_CharacterBiography[] =
 {
-    { L"Character Biography 1/4", 0xa7254, 0xa72d4 },
-    { L"Character Biography 2/4", 0xa72d6, 0xa7356 },
-    { L"Character Biography 3/4", 0xa7358, 0xa73d8 },
-    { L"Character Biography 4/4", 0xa73da, 0xa745a },
+    { L"Background 1/2",        0xa7254, 0xa72d4 },
+    { L"Background 2/2",        0xa72d6, 0xa7356 },
+    { L"Flooring",              0xa7358, 0xa73d8 },
+    { L"Background Pillars",    0xa73da, 0xa745a },
 };
 
 const sGame_PaletteDataset UMK3_A_Backgrounds_Messages[] =
@@ -1390,6 +1388,261 @@ const sGame_PaletteDataset UMK3_A_Backgrounds_Messages[] =
     { L"Ultimate Kombat Kode/Error",    0x31da8, 0x31de8, indexUMK3ArcadeSprites_Bonus, 0x04 },
     { L"Bootup Warning Message",        0x382ae, 0x382ee, indexUMK3ArcadeSprites_Bonus, 0x04 },
     { L"Entering Hidden Game",          0x5aa92, 0x5aad2, indexUMK3ArcadeSprites_Bonus, 0x04 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheSubway[] =
+{
+    { L"1/22", 0x2c5d8, 0x2c658 },
+    { L"2/22", 0xa3146, 0xa31c6 },
+    { L"3/22", 0xa31c8, 0xa3248 },
+    { L"4/22", 0xa324a, 0xa32c8 },
+    { L"5/22", 0xa32ca, 0xa334a },
+    { L"6/22", 0xa334c, 0xa33cc },
+    { L"7/22", 0xa33ce, 0xa33ee },
+    { L"8/22", 0xa33f0, 0xa3470 },
+    { L"9/22", 0xa3472, 0xa34f2 },
+    { L"10/22", 0xa34f4, 0xa3514 },
+    { L"11/22", 0xa3516, 0xa3596 },
+    { L"12/22", 0xa3598, 0xa3618 },
+    { L"13/22", 0xa361a, 0xa369a },
+    { L"14/22", 0xb5d54, 0xb5d74 },
+    { L"15/22", 0xb5d76, 0xb5db6 },
+    { L"16/22", 0xb5db8, 0xb5e38 },
+    { L"17/22", 0xb5e3a, 0xb5e5a },
+    { L"18/22", 0xb5e5c, 0xb5edc },
+    { L"19/22", 0xb5ede, 0xb5f5e },
+    { L"20/22", 0xb5f60, 0xb5fe0 },
+    { L"21/22", 0xb5fe2, 0xb6062 },
+    { L"22/22", 0xb6064, 0xb60e4 },
+    { L"Subway Train", 0xb5cd2, 0xb5d52 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheStreet[] =
+{
+    { L"1/10", 0xa3bf0, 0xa3c70 },
+    { L"2/10", 0xa3c72, 0xa3cf2 },
+    { L"3/10", 0xa3cf2, 0xa3d6c },
+    { L"4/10", 0xa3d6e, 0xa3dee },
+    { L"5/10", 0xa3df0, 0xa3e70 },
+    { L"6/10", 0xa3e72, 0xa3ef0 },
+    { L"7/10", 0xa3ef2, 0xa3f6e },
+    { L"8/10", 0xa3f70, 0xa3ff0 },
+    { L"9/10", 0xa3ff2, 0xa4072 },
+    { L"10/10", 0xa4074, 0xa40f2 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheRoof[] =
+{
+    { L"1/15", 0x2c65a, 0x2c6da },
+    { L"2/15", 0xa2a92, 0xa2b12 },
+    { L"3/15", 0xa2b14, 0xa2b94 },
+    { L"4/15", 0xa2b96, 0xa2c16 },
+    { L"5/15", 0xa2c18, 0xa2c98 },
+    { L"6/15", 0xa2c9a, 0xa2d0a },
+    { L"7/15", 0xa2d0c, 0xa2d8a },
+    { L"8/15", 0xa2d8c, 0xa2e0a },
+    { L"9/15", 0xa2e0c, 0xa2e86 },
+    { L"10/15", 0xa2e88, 0xa2f08 },
+    { L"11/15", 0xa2f0a, 0xa2f8a },
+    { L"12/15", 0xa2f8c, 0xa300c },
+    { L"13/15", 0xa300e, 0xa308e },
+    { L"14/15", 0xa3090, 0xa3110 },
+    { L"15/15", 0xb64a6, 0xb6526 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheBalconyNoobsDorfen[] =
+{
+    { L"1/14", 0x2ca3e, 0x2cabe },
+    { L"2/14", 0xa6482, 0xa64da },
+    { L"3/14", 0xa64dc, 0xa655c },
+    { L"4/14", 0xa655e, 0xa65dc },
+    { L"5/14", 0xa65de, 0xa665c },
+    { L"6/14", 0xa665e, 0xa66dc },
+    { L"7/14", 0xa66de, 0xa672a },
+    { L"8/14", 0xa672c, 0xa67ac },
+    { L"9/14", 0xa67ae, 0xa682e },
+    { L"10/14", 0xa6830, 0xa68b0 },
+    { L"11/14", 0xa68b2, 0xa6932 },
+    { L"12/14", 0xa6934, 0xa699e },
+    { L"13/14", 0xa69a0, 0xa69de },
+    { L"14/14", 0xb6466, 0xb64a4 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheBridge[] =
+{
+    { L"1/16", 0x2c7e0, 0x2c856 },
+    { L"2/16", 0xa411c, 0xa419c },
+    { L"3/16", 0xa419e, 0xa421e },
+    { L"4/16", 0xa4220, 0xa42a0 },
+    { L"5/16", 0xa42a2, 0xa4322 },
+    { L"6/16", 0xa4324, 0xa43a4 },
+    { L"7/16", 0xa43a6, 0xa4426 },
+    { L"8/16", 0xa4428, 0xa44a8 },
+    { L"9/16", 0xa44aa, 0xa452a },
+    { L"10/16", 0xa452c, 0xa4594 },
+    { L"11/16", 0xa4596, 0xa4616 },
+    { L"12/16", 0xa4618, 0xa4698 },
+    { L"13/16", 0xa469a, 0xa4718 },
+    { L"14/16", 0xa471a, 0xa479a },
+    { L"15/16", 0xa479c, 0xa481c },
+    { L"16/16", 0xa481e, 0xa489e },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_SoulChamber[] =
+{
+    { L"1/12", 0x2c858, 0x2c8d8 },
+    { L"2/12", 0xa36cc, 0xa374c },
+    { L"3/12", 0xa374e, 0xa37ce },
+    { L"4/12", 0xa37d0, 0xa3850 },
+    { L"5/12", 0xa3852, 0xa38d2 },
+    { L"6/12", 0xa38d4, 0xa3954 },
+    { L"7/12", 0xa3956, 0xa39d6 },
+    { L"8/12", 0xa39d8, 0xa3a58 },
+    { L"9/12", 0xa3a5a, 0xa3ac2 },
+    { L"10/12", 0xa3ac4, 0xa3b44 },
+    { L"11/12", 0xa3b46, 0xa3bc6 },
+    { L"12/12", 0xb636c, 0xb63ec },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_BellTower[] =
+{
+    { L"1/7", 0xa48dc, 0xa4934 },
+    { L"2/7", 0xa4936, 0xa49b6 },
+    { L"3/7", 0xa49b8, 0xa4a38 },
+    { L"4/7", 0xa4a3a, 0xa4aba },
+    { L"5/7", 0xa4abc, 0xa4b3c },
+    { L"6/7", 0xa4b3e, 0xa4bbe },
+    { L"7/7", 0xa4bc0, 0xa4c40 },
+    { L"Stage Fatality 1/5", 0xa4ce0, 0xa4d60 },
+    { L"Stage Fatality 2/5", 0xa4d62, 0xa4de2 },
+    { L"Stage Fatality 3/5", 0xa4de4, 0xa4e64 },
+    { L"Stage Fatality 4/5", 0xa4e66, 0xa4ede },
+    { L"Stage Fatality 5/5", 0xb63ee, 0xb6452 },
+    { L"Shared Floors", 0xa4c5e, 0xa4cde },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheTemple[] =
+{
+    { L"1/13", 0x2c93a, 0x2c9ba },
+    { L"2/13", 0xa4ef4, 0xa4f74 },
+    { L"3/13", 0xa4f76, 0xa4ff6 },
+    { L"4/13", 0xa4ff8, 0xa5078 },
+    { L"5/13", 0xa50fc, 0xa517c },
+    { L"6/13", 0xa517e, 0xa51fe },
+    { L"7/13", 0xa5200, 0xa5280 },
+    { L"8/13", 0xa5282, 0xa5302 },
+    { L"9/13", 0xa5304, 0xa5384 },
+    { L"10/13", 0xa5386, 0xa5406 },
+    { L"11/13", 0xa5408, 0xa5486 },
+    { L"12/13", 0xb66ae, 0xb672e },
+    { L"13/13", 0xb67e4, 0xb67f4 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheGraveyard[] =
+{
+    { L"1/16", 0x2c9bc, 0x2ca3c },
+    { L"2/16", 0xa553a, 0xa557a },
+    { L"3/16", 0xa557c, 0xa55fc },
+    { L"4/16", 0xa55fe, 0xa5656 },
+    { L"5/16", 0xa5658, 0xa56d8 },
+    { L"6/16", 0xa56da, 0xa575a },
+    { L"7/16", 0xa575c, 0xa57dc },
+    { L"8/16", 0xa57de, 0xa585e },
+    { L"9/16", 0xa5860, 0xa58e0 },
+    { L"10/16", 0xa58e2, 0xa5962 },
+    { L"11/16", 0xa5964, 0xa59d8 },
+    { L"12/16", 0xa59da, 0xa5a5a },
+    { L"13/16", 0xa5a5c, 0xa5ada },
+    { L"14/16", 0xa5adc, 0xa5afc },
+    { L"15/16", 0xb6528, 0xb65a8 },
+    { L"16/16", 0xb65aa, 0xb662a },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_ThePitIII[] =
+{
+    { L"1/18", 0xa5bb6, 0xa5c2c },
+    { L"2/18", 0xa5c2e, 0xa5ca6 },
+    { L"3/18", 0xa5ca8, 0xa5d28 },
+    { L"4/18", 0xa5d2a, 0xa5daa },
+    { L"5/18", 0xa5dac, 0xa5e2c },
+    { L"6/18", 0xa5e2e, 0xa5eae },
+    { L"7/18", 0xa5eb0, 0xa5f2e },
+    { L"8/18", 0xa5f30, 0xa5fb0 },
+    { L"9/18", 0xa5fb2, 0xa6030 },
+    { L"10/18", 0xa6032, 0xa60b0 },
+    { L"11/18", 0xa60b2, 0xa6132 },
+    { L"12/18", 0xa6134, 0xa61b4 },
+    { L"13/18", 0xa61b6, 0xa6236 },
+    { L"14/18", 0xa6238, 0xa62b8 },
+    { L"15/18", 0xa62ba, 0xa6338 },
+    { L"16/18", 0xa633a, 0xa63ba },
+    { L"17/18", 0xa63bc, 0xa643c },
+    { L"18/18", 0xb8f64, 0xb8fda },
+    { L"Stage Fatality Spinners of Death", 0xb61e8, 0xb6268 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_TheWaterfront[] =
+{
+    { L"1/8", 0x2cac0, 0x2cb3e },
+    { L"2/8", 0xa245c, 0xa24dc },
+    { L"3/8", 0xa24de, 0xa255e },
+    { L"4/8", 0xa2560, 0xa25de },
+    { L"5/8", 0xa25e0, 0xa265e },
+    { L"6/8", 0xa2660, 0xa26dc },
+    { L"7/8", 0xa26de, 0xa275c },
+    { L"8/8", 0xa275e, 0xa27dc },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_ScorpionsLair[] =
+{
+    { L"1/10", 0x2cb40, 0x2cbc0 },
+    { L"2/10", 0xa2032, 0xa20b0 },
+    { L"3/10", 0xa20b2, 0xa2132 },
+    { L"4/10", 0xa2134, 0xa21b4 },
+    { L"5/10", 0xa21b6, 0xa2234 },
+    { L"6/10", 0xa2236, 0xa22b6 },
+    { L"7/10", 0xa22b8, 0xa2336 },
+    { L"8/10", 0xa2338, 0xa23b8 },
+    { L"9/10", 0xa23ba, 0xa243a },
+    { L"10/10", 0xb793a, 0xb79ba },
+    { L"Stage Fatality Splash", 0xb7582, 0xb75a2 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_ShaoKahnsThroneRoom[] =
+{
+    { L"1/7", 0x2cbc2, 0x2cc40 },
+    { L"2/7", 0xa1d12, 0xa1d92 },
+    { L"3/7", 0xa1d94, 0xa1e12 },
+    { L"4/7", 0xa1e14, 0xa1e94 },
+    { L"5/7", 0xa1e96, 0xa1f16 },
+    { L"6/7", 0xa1f18, 0xa1f98 },
+    { L"7/7", 0xa1f9a, 0xa2018 },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_JadesDesert[] =
+{
+    { L"1/7", 0x2cc42, 0x2ccbe },
+    { L"2/7", 0xa27fa, 0xa2878 },
+    { L"3/7", 0xa287a, 0xa28fa },
+    { L"4/7", 0xa28fc, 0xa297a },
+    { L"5/7", 0xa297e, 0xa29fc },
+    { L"6/7", 0xa29fe, 0xa2a7c },
+    { L"7/7", 0xb79bc, 0xb7a3c },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_BluePortal[] =
+{
+    { L"1/4", 0xa6f28, 0xa6fa8 },
+    { L"2/4", 0xa6faa, 0xa702a },
+    { L"3/4", 0xa702c, 0xa70ac },
+    { L"4/4", 0xa70ae, 0xa712e },
+};
+
+const sGame_PaletteDataset UMK3_A_Stages_SharedExtras[] =
+{
+    { L"Stage Transition Ground",           0xb5c50, 0xb5cd0 },
+    { L"Street and Roof Vortex",            0xb67a2, 0xb67e2 },
+    { L"Street and Bridge Paper/Leaves",    0xb662c, 0xb66ac },
 };
 
 const sGame_PaletteDataset UMK3_A_BonusPalettes_FrozenPalettes[] =
@@ -1562,9 +1815,9 @@ const sGame_PaletteDataset UMK3Plus_A_BonusPalettes_FatalScream[] =
 
 const sGame_PaletteDataset UMK3_A_BONUS_PALETTES_HIDDENGAME[] =
 {
-    { L"Explosions",    0xbacf4, 0xbad14, indexUMK3ArcadeSprites_Bonus, 0x01, &pairFullyLinkedNode },
-    { L"Main Ships",    0xbad14, 0xbad34, indexUMK3ArcadeSprites_Bonus, 0x02 },
-    { L"Enemies",       0xbad34, 0xbad54, indexUMK3ArcadeSprites_Bonus, 0x00 },
+    { L"Explosions",    0xbacf4, 0xbad12, indexUMK3ArcadeSprites_Bonus, 0x01, &pairFullyLinkedNode },
+    { L"Main Ships",    0xbad14, 0xbad32, indexUMK3ArcadeSprites_Bonus, 0x02 },
+    { L"Enemies",       0xbad34, 0xbad52, indexUMK3ArcadeSprites_Bonus, 0x00 },
 };
 
 const sDescTreeNode UMK3_A_LIUKANG_COLLECTION[] =
@@ -1975,7 +2228,7 @@ const sDescTreeNode UMK3_A_Backgrounds_COLLECTION[] =
     { L"Character Select", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_CharacterSelect, ARRAYSIZE(UMK3_A_Backgrounds_CharacterSelect) },
     { L"VS Screen", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_VSScreen, ARRAYSIZE(UMK3_A_Backgrounds_VSScreen) },
     { L"Option Select", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_OptionSelect, ARRAYSIZE(UMK3_A_Backgrounds_OptionSelect) },
-    { L"Tower Select/The Bridge", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_TowerSelectTheBridge, ARRAYSIZE(UMK3_A_Backgrounds_TowerSelectTheBridge) },
+    { L"Tower Select Extras", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_TowerSelectExtras, ARRAYSIZE(UMK3_A_Backgrounds_TowerSelectExtras) },
     { L"Continue Screen", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_ContinueScreen, ARRAYSIZE(UMK3_A_Backgrounds_ContinueScreen) },
     { L"Character Biography", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_CharacterBiography, ARRAYSIZE(UMK3_A_Backgrounds_CharacterBiography) },
     { L"Messages", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_Messages, ARRAYSIZE(UMK3_A_Backgrounds_Messages) },
@@ -1986,11 +2239,31 @@ const sDescTreeNode UMK3_DS_Backgrounds_COLLECTION[] =
     { L"Character Select", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_CharacterSelect, ARRAYSIZE(UMK3_A_Backgrounds_CharacterSelect) },
     { L"VS Screen", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_VSScreen, ARRAYSIZE(UMK3_A_Backgrounds_VSScreen) },
     { L"Option Select", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_OptionSelect, ARRAYSIZE(UMK3_A_Backgrounds_OptionSelect) },
-    { L"Tower Select/The Bridge", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_TowerSelectTheBridge, ARRAYSIZE(UMK3_A_Backgrounds_TowerSelectTheBridge) },
+    { L"Tower Select Extras", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_TowerSelectExtras, ARRAYSIZE(UMK3_A_Backgrounds_TowerSelectExtras) },
     { L"Continue Screen", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_ContinueScreen, ARRAYSIZE(UMK3_A_Backgrounds_ContinueScreen) },
     { L"Character Biography", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_CharacterBiography, ARRAYSIZE(UMK3_A_Backgrounds_CharacterBiography) },
     // Only the first Messages is correct for DS
     //{ L"Messages", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_Messages, ARRAYSIZE(UMK3_A_Backgrounds_Messages) },
+};
+
+const sDescTreeNode UMK3_A_Stages_COLLECTION[] =
+{
+    { L"The Subway", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheSubway, ARRAYSIZE(UMK3_A_Stages_TheSubway) },
+    { L"The Street", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheStreet, ARRAYSIZE(UMK3_A_Stages_TheStreet) },
+    { L"The Roof", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheRoof, ARRAYSIZE(UMK3_A_Stages_TheRoof) },
+    { L"The Balcony/Noob's Dorfen", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheBalconyNoobsDorfen, ARRAYSIZE(UMK3_A_Stages_TheBalconyNoobsDorfen) },
+    { L"The Bridge", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheBridge, ARRAYSIZE(UMK3_A_Stages_TheBridge) },
+    { L"Soul Chamber", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_SoulChamber, ARRAYSIZE(UMK3_A_Stages_SoulChamber) },
+    { L"Bell Tower", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_BellTower, ARRAYSIZE(UMK3_A_Stages_BellTower) },
+    { L"The Temple", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheTemple, ARRAYSIZE(UMK3_A_Stages_TheTemple) },
+    { L"The Graveyard", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheGraveyard, ARRAYSIZE(UMK3_A_Stages_TheGraveyard) },
+    { L"The Pit III", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_ThePitIII, ARRAYSIZE(UMK3_A_Stages_ThePitIII) },
+    { L"The Waterfront", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_TheWaterfront, ARRAYSIZE(UMK3_A_Stages_TheWaterfront) },
+    { L"Scorpion's Lair", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_ScorpionsLair, ARRAYSIZE(UMK3_A_Stages_ScorpionsLair) },
+    { L"Shao Kahn's Throne Room", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_ShaoKahnsThroneRoom, ARRAYSIZE(UMK3_A_Stages_ShaoKahnsThroneRoom) },
+    { L"Jade's Desert", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_JadesDesert, ARRAYSIZE(UMK3_A_Stages_JadesDesert) },
+    { L"Blue Portal", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_BluePortal, ARRAYSIZE(UMK3_A_Stages_BluePortal) },
+    { L"Shared Extras", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_SharedExtras, ARRAYSIZE(UMK3_A_Stages_SharedExtras) },
 };
 
 const sDescTreeNode UMK3_A_VSBioPortraits_COLLECTION[] =
@@ -2116,6 +2389,7 @@ const sDescTreeNode UMK3_A_UNITS[] =
 
     { L"Portraits", DESC_NODETYPE_TREE, (void*)UMK3_A_Portraits_COLLECTION, ARRAYSIZE(UMK3_A_Portraits_COLLECTION) },
     { L"Backgrounds", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_COLLECTION, ARRAYSIZE(UMK3_A_Backgrounds_COLLECTION) },
+    { L"Stages", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_COLLECTION, ARRAYSIZE(UMK3_A_Stages_COLLECTION) },
     { L"VS/Bio Portraits", DESC_NODETYPE_TREE, (void*)UMK3_A_VSBioPortraits_COLLECTION, ARRAYSIZE(UMK3_A_VSBioPortraits_COLLECTION) },
     { L"Bonus Palettes", DESC_NODETYPE_TREE, (void*)UMK3_A_BONUS_COLLECTION, ARRAYSIZE(UMK3_A_BONUS_COLLECTION) },
 };
@@ -2148,7 +2422,11 @@ const sDescTreeNode UMK3Plus_A_UNITS[] =
     { L"Noob Saibot", DESC_NODETYPE_TREE, (void*)UMK3Plus_A_NoobSaibot_COLLECTION, ARRAYSIZE(UMK3Plus_A_NoobSaibot_COLLECTION) },
     { L"Rain", DESC_NODETYPE_TREE, (void*)UMK3Plus_A_Rain_COLLECTION, ARRAYSIZE(UMK3Plus_A_Rain_COLLECTION) },
     { L"Triborg", DESC_NODETYPE_TREE, (void*)UMK3Plus_A_Triborg_COLLECTION, ARRAYSIZE(UMK3Plus_A_Triborg_COLLECTION) },
+    
     { L"Portraits", DESC_NODETYPE_TREE, (void*)UMK3Plus_A_Portraits_COLLECTION, ARRAYSIZE(UMK3Plus_A_Portraits_COLLECTION) },
+    // Background and Stages seem to be the same between actual and plus
+    { L"Backgrounds", DESC_NODETYPE_TREE, (void*)UMK3_A_Backgrounds_COLLECTION, ARRAYSIZE(UMK3_A_Backgrounds_COLLECTION) },
+    { L"Stages", DESC_NODETYPE_TREE, (void*)UMK3_A_Stages_COLLECTION, ARRAYSIZE(UMK3_A_Stages_COLLECTION) },
     { L"VS/Bio Portraits", DESC_NODETYPE_TREE, (void*)UMK3Plus_A_VSBioPortraits_COLLECTION, ARRAYSIZE(UMK3Plus_A_VSBioPortraits_COLLECTION) },
     { L"Bonus Palettes", DESC_NODETYPE_TREE, (void*)UMK3Plus_A_BonusPalettes_COLLECTION, ARRAYSIZE(UMK3Plus_A_BonusPalettes_COLLECTION) },
 };
@@ -2189,6 +2467,7 @@ const sDescTreeNode UMK3_DS_UNITS[] =
 
     { L"Portraits", DESC_NODETYPE_TREE, (void*)UMK3_A_Portraits_COLLECTION, ARRAYSIZE(UMK3_A_Portraits_COLLECTION) },
     { L"Backgrounds", DESC_NODETYPE_TREE, (void*)UMK3_DS_Backgrounds_COLLECTION, ARRAYSIZE(UMK3_DS_Backgrounds_COLLECTION) },
+    // Stages shift for DS, still unknown
     { L"VS/Bio Portraits", DESC_NODETYPE_TREE, (void*)UMK3_A_VSBioPortraits_COLLECTION, ARRAYSIZE(UMK3_A_VSBioPortraits_COLLECTION) },
     { L"Bonus Palettes", DESC_NODETYPE_TREE, (void*)UMK3_DS_BONUS_COLLECTION, ARRAYSIZE(UMK3_DS_BONUS_COLLECTION) },
 };

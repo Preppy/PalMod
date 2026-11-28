@@ -34,7 +34,7 @@ private:
         UMK3_DS_UNITS,
         ARRAYSIZE(UMK3_DS_UNITS),
         L"UMK3_DS_E.txt",              // Extra filename
-        386,                           // Count of palettes listed in the header
+        384,                           // Count of palettes listed in the header
         0x11d5da,                      // Lowest known location used for palettes
     };
 
