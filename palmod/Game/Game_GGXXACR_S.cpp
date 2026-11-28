@@ -83,15 +83,15 @@ CGame_GGXXACR_S::CGame_GGXXACR_S(uint32_t nConfirmedROMSize, SupportedGamesList 
 {
     switch (nGGXXACRSetToLoad)
     {
-    case GGXXACR_S_EXTRAS:
-        InitializeGame(nConfirmedROMSize, m_sCoreGameData_Extras);
-        return;
-    case GGXXACR_S_EXCHAR:
-        InitializeGame(nConfirmedROMSize, m_sCoreGameData_EXChar);
-        return;
-    case GGXXACR_S:
-        InitializeGame(nConfirmedROMSize, m_sCoreGameData_Characters);
-        return;
+        case GGXXACR_S_EXTRAS:
+            InitializeGame(nConfirmedROMSize, m_sCoreGameData_Extras);
+            return;
+        case GGXXACR_S_EXCHAR:
+            InitializeGame(nConfirmedROMSize, m_sCoreGameData_EXChar);
+            return;
+        case GGXXACR_S:
+            InitializeGame(nConfirmedROMSize, m_sCoreGameData_Characters);
+            return;
     };
 }
 

@@ -8,7 +8,7 @@ const std::vector<uint16_t> FatalFury2_A_IMGIDS_USED =
     indexFFSSprites_Billy,              // 0x2d1
     indexFFSSprites_Cheng,              // 0x2d2
     indexFFSSprites_DuckKing,           // 0x2d3
-    indexFFSSprites_Geese,              // 0x2d4
+
     indexFFSSprites_Joe,                // 0x2d5
     indexFFSSprites_Jubei,              // 0x2d6
     indexFFSSprites_Kim,                // 0x2d7
