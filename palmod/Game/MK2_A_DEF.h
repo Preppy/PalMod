@@ -213,7 +213,7 @@ const sGame_PaletteDataset MK2_A_KITANA_PALETTES_P1[] =
 const sGame_PaletteDataset MK2_A_KITANA_PALETTES_P2[] =
 {
     { L"Kitana P2", 0x21678, 0x216f8, indexMK2ASprites_Kitana },
-    { L"Gibs", 0x5bf84, 0x5c004 },
+    { L"Gibs", 0x21c24, 0x21ca4 },
 };
 
 const sGame_PaletteDataset MK2_A_Kitana_Effects[] =
