@@ -825,18 +825,26 @@ BOOL CGameClassByDir::LoadFile(CFile* LoadedFile, uint32_t nSIMMNumber)
 
                             for (uint16_t nColorsRead = 0; nColorsRead < m_nCurrentPaletteSizeInColors; nColorsRead += 2)
                             {
-                                BYTE high1, low1, high2, low2;
+                                BYTE high1, low1;
 
                                 rgFileHandles.at(iHandle1)->Read(&low1, sizeof(low1));
                                 rgFileHandles.at(iHandle2)->Read(&high1, sizeof(high1));
-                                rgFileHandles.at(iHandle3)->Read(&low2, sizeof(low2));
-                                rgFileHandles.at(iHandle4)->Read(&high2, sizeof(high2));
 
                                 const uint16_t nColorValue1 = static_cast<uint16_t>((high1 << 8) | low1);
-                                const uint16_t nColorValue2 = static_cast<uint16_t>((high2 << 8) | low2);
-
                                 m_pppDataBuffer[nUnitCtr][nPalCtr][nColorsRead] = nColorValue1;
-                                m_pppDataBuffer[nUnitCtr][nPalCtr][nColorsRead + 1] = nColorValue2;
+
+                                // this handles odd color counts
+                                if ((nColorsRead + 1) < m_nCurrentPaletteSizeInColors)
+                                {
+                                    BYTE high2, low2;
+
+                                    rgFileHandles.at(iHandle3)->Read(&low2, sizeof(low2));
+                                    rgFileHandles.at(iHandle4)->Read(&high2, sizeof(high2));
+
+                                    const uint16_t nColorValue2 = static_cast<uint16_t>((high2 << 8) | low2);
+
+                                    m_pppDataBuffer[nUnitCtr][nPalCtr][nColorsRead + 1] = nColorValue2;
+                                }
                             }
                         }
                         break;
@@ -1754,17 +1762,24 @@ BOOL CGameClassByDir::SaveFile(CFile* SaveFile, uint32_t nSaveUnit)
                                 for (uint16_t nColorsWritten = 0; nColorsWritten < m_nCurrentPaletteSizeInColors; nColorsWritten += 2)
                                 {
                                     const uint16_t nColorValue1 = m_pppDataBuffer[nUnitCtr][nPalCtr][nColorsWritten];
-                                    const uint16_t nColorValue2 = m_pppDataBuffer[nUnitCtr][nPalCtr][nColorsWritten + 1];
 
                                     const BYTE low1 = nColorValue1 & 0xFF;
                                     const BYTE high1 = (nColorValue1 & 0xFF00) >> 8;
-                                    const BYTE low2 = nColorValue2 & 0xFF;
-                                    const BYTE high2 = (nColorValue2 & 0xFF00) >> 8;
 
                                     rgFileHandles.at(iHandle1)->Write(&low1, sizeof(low1));
                                     rgFileHandles.at(iHandle2)->Write(&high1, sizeof(high1));
-                                    rgFileHandles.at(iHandle3)->Write(&low2, sizeof(low2));
-                                    rgFileHandles.at(iHandle4)->Write(&high2, sizeof(high2));
+
+                                    // avoid problems with odd color counts
+                                    if ((nColorsWritten + 1) < m_nCurrentPaletteSizeInColors)
+                                    {
+                                        const uint16_t nColorValue2 = m_pppDataBuffer[nUnitCtr][nPalCtr][nColorsWritten + 1];
+
+                                        const BYTE low2 = nColorValue2 & 0xFF;
+                                        const BYTE high2 = (nColorValue2 & 0xFF00) >> 8;
+
+                                        rgFileHandles.at(iHandle3)->Write(&low2, sizeof(low2));
+                                        rgFileHandles.at(iHandle4)->Write(&high2, sizeof(high2));
+                                    }
                                 }
                             }
                         }
