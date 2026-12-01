@@ -178,6 +178,7 @@
 #include "Game_TMNTTF_SNES.h"
 #include "Game_TopF2005_Sega.h"
 #include "Game_TurfMasters_A.h"
+#include "Game_MK3_A.h"
 #include "Game_UMK3_A.h"
 #include "Game_UMK3_DS.h"
 #include "Game_UMK3_SEGA.h"
@@ -207,7 +208,7 @@
 bool GameFlagIsForImageViewer(SupportedGamesList nGameFlag) { return (nGameFlag == ImageViewer_PNG) || (nGameFlag == ImageViewer_RAW); };
 
 // When you add or change the data here, please also update the Read Me with that data.
-static_assert(NUM_GAMES == 304, "Increment after deciding whether to add the new game to the Read Me.");
+static_assert(NUM_GAMES == 306, "Increment after deciding whether to add the new game to the Read Me.");
 
 namespace KnownGameInfo
 {
@@ -466,6 +467,8 @@ namespace KnownGameInfo
     CGameClass* Make_TKDenshou_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_TKDenshou_A_DIR(nConfirmedROMSize); }
     CGameClass* Make_TMNTTF_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_TMNTTF_SNES(nConfirmedROMSize); }
     CGameClass* Make_TOPF2005_SEGA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_TOPF2005_SEGA(nConfirmedROMSize); }
+    CGameClass* Make_MK3_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MK3_A(nConfirmedROMSize); }
+    CGameClass* Make_MK3_PS2(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MK3_PS2(nConfirmedROMSize); }
     CGameClass* Make_UMK3_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_UMK3_A(nConfirmedROMSize); }
     CGameClass* Make_UMK3_DS(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_UMK3_DS(nConfirmedROMSize); }
     CGameClass* Make_UMK3_PS2(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_UMK3_PS2(nConfirmedROMSize); }
@@ -1650,6 +1653,20 @@ namespace KnownGameInfo
             { MK2_SNES,         L"Mortal Kombat II", L"Mortal Kombat 2 (SNES)|MK2 USA.sfc;Mortal Kombat II (USA)*.sfc;Mortal_Kombat_II_USA.sfc|", GamePlatform::Nintendo, GameSeries::Nintendo_SNES },
             Make_MK2_SNES,
             CGame_MK2_SNES::GetRule,
+        },
+        {
+            MK3_A,
+            L"Mortal Kombat 3 (Midway, Arcade)",
+            { MK3_A,           L"Mortal Kombat 3", L"Mortal Kombat 3 (Arcade: 54 Characters, 117 Endings, 121 Misc)|mk321u54.bin;l1_mortal_kombat_3_u117_game_rom.u117;l1_mortal_kombat_3_u121_game_rom.u121|", GamePlatform::Midway },
+            Make_MK3_A,
+            CGame_MK3_A::GetRule,
+        },
+        {
+            MK3_PS2,
+            L"Mortal Kombat 3 (PS2)",
+            { MK3_PS2,            L"Mortal Kombat 3", L"Mortal Kombat 3 (PS2)|mk3.sr|", GamePlatform::PS2, GameSeries::PS2_MortalKombat },
+            Make_MK3_PS2,
+            CGame_MK3_PS2::GetRule,
         },
         {
             MK3_SEGA,
@@ -2838,7 +2855,7 @@ namespace KnownGameInfo
         },
     };
 
-    static_assert(NUM_GAMES == 304, "New GameID defined: please update GameRegistry with the associated data.");
+    static_assert(NUM_GAMES == 306, "New GameID defined: please update GameRegistry with the associated data.");
 
     std::vector<CoreGameData> GameRegistry;
 
@@ -3092,6 +3109,9 @@ namespace KnownGameInfo
                 break;
             case MK2_SNES:
                 CGame_MK2_SNES::SetSpecialRuleForFileName(pszFileNameLowercase);
+                break;
+            case MK3_A:
+                CGame_MK3_A::SetSpecialRuleForFileName(pszFileNameLowercase);
                 break;
             case MSH_A:
                 CGame_MSH_A::SetSpecialRuleForFileName(pszFileNameLowercase);

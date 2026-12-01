@@ -1294,7 +1294,7 @@ const sGame_PaletteDataset UMK3_A_Portraits_Normal[] =
     { L"Kabal",             0xb50b6, 0xb51b6, indexUMK3ArcadeSprites_Bonus, 0x10 },
     { L"Motaro",            0xb51b8, 0xb52b8, indexUMK3ArcadeSprites_Bonus, 0x16 },
     { L"Shao Kahn",         0xb52ba, 0xb53ba, indexUMK3ArcadeSprites_Bonus, 0x1c },
-    { L"Smoke/Dragon Icons", 0xb543c, 0xb563a, indexUMK3ArcadeSprites_Bonus, 0x22 },
+    { L"Smoke/Dragon Icons", 0xb543e, 0xb563c, indexUMK3ArcadeSprites_Bonus, 0x22 },
     { L"Ermac",             0xb6e78, 0xb6f78, indexUMK3ArcadeSprites_Bonus, 0x0d },
     { L"Reptile",           0xb6f7a, 0xb707a, indexUMK3ArcadeSprites_Bonus, 0x18 },
     { L"Classic Sub-Zero",  0xb707c, 0xb717c, indexUMK3ArcadeSprites_Bonus, 0x0a },
@@ -1311,7 +1311,7 @@ const sGame_PaletteDataset UMK3_A_Portraits_Normal[] =
 
 const sGame_PaletteDataset UMK3_A_Portraits_Faded[] =
 {
-    { L"Smoke/Dragon Icons", 0x4ec64, 0x4ee62, indexUMK3ArcadeSprites_Bonus, 0x22 },
+    { L"Smoke/Dragon Icons", 0x4ec66, 0x4ee64, indexUMK3ArcadeSprites_Bonus, 0x22 },
     { L"Scorpion",          0x4ee66, 0x4ef66, indexUMK3ArcadeSprites_Bonus, 0x19 },
     { L"Kitana",            0x4ef68, 0x4f066, indexUMK3ArcadeSprites_Bonus, 0x12 },
     { L"Mileena",           0x4f06a, 0x4f168, indexUMK3ArcadeSprites_Bonus, 0x15 },
@@ -1365,9 +1365,9 @@ const sGame_PaletteDataset UMK3_A_Backgrounds_TowerSelectExtras[] =
 {
     { L"Flooring",                      0xa7140, 0xa71c0 },
     { L"Background Pillars",            0xa71c2, 0xa7242 },
-    { L"Selectable Pillars",            0xb60e6, 0xb6164 },
-    { L"Selectable Pillars Flash",      0x51210, 0x5128e },
-    { L"Selectable Pillars Flooring",   0xb626a, 0xb62e8 },
+    { L"Selectable Pillars",            0xb60e6, 0xb6164, indexUMK3ArcadeSprites_Bonus, 0x87, &pairNext2 },
+    { L"Selectable Pillars Flash",      0x51210, 0x5128e, indexUMK3ArcadeSprites_Bonus, 0x87, &pairNext },
+    { L"Selectable Pillars Flooring",   0xb626a, 0xb62e8, indexUMK3ArcadeSprites_Bonus, 0x86 },
 };
 
 const sGame_PaletteDataset UMK3_A_Backgrounds_ContinueScreen[] =

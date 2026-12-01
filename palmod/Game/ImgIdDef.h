@@ -3204,4 +3204,7 @@ enum SupportedOther_SpriteListIndex : uint16_t
 
     indexMCI_Cyclops,                           // 0x116
     indexMCI_Thing,                             // 0x117
+
+    indexMK3ArcadeSprites_Stages,       // 0x118
+    indexMK3ArcadeSprites_Bonus,        // 0x119
 };

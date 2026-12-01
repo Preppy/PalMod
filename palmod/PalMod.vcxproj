@@ -287,6 +287,7 @@
     <ClCompile Include="Game\Game_MK1_A.cpp" />
     <ClCompile Include="Game\Game_MK2_A.cpp" />
     <ClCompile Include="Game\Game_MK2_SNES.cpp" />
+    <ClCompile Include="Game\Game_MK3_A.cpp" />
     <ClCompile Include="Game\Game_MSHVSF_A.cpp" />
     <ClCompile Include="Game\Game_MSH_A.cpp" />
     <ClCompile Include="Game\Game_MVC2_A.cpp" />
@@ -549,6 +550,7 @@
     <ClInclude Include="Game\Game_MK2_A.h" />
     <ClInclude Include="Game\Game_MK2_SEGA.h" />
     <ClInclude Include="Game\Game_MK2_SNES.h" />
+    <ClInclude Include="Game\Game_MK3_A.h" />
     <ClInclude Include="Game\Game_MK3_SEGA.h" />
     <ClInclude Include="Game\Game_MK_SEGA.h" />
     <ClInclude Include="Game\Game_MMPR_SNES.h" />
@@ -707,6 +709,7 @@
     <ClInclude Include="Game\MK2_A_DEF.h" />
     <ClInclude Include="Game\MK2_SEGA_DEF.h" />
     <ClInclude Include="Game\MK2_SNES_DEF.h" />
+    <ClInclude Include="Game\MK3_A_DEF.h" />
     <ClInclude Include="Game\MK3_SEGA_DEF.h" />
     <ClInclude Include="Game\MK_SEGA_DEF.h" />
     <ClInclude Include="Game\MMPR_SNES_DEF.h" />

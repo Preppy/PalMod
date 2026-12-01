@@ -103,9 +103,6 @@
     <Filter Include="Games\Other Platforms\UNICLR - Under Night In-Birth">
       <UniqueIdentifier>{a3705e6d-51d3-422d-87b6-24e21089a494}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Games\Other Platforms\Melty Blood Actress Again Current Code %28Steam/Community Port%29">
-      <UniqueIdentifier>{f137a86b-ea24-46d9-87ee-354ee6f2a295}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Games\Other Platforms\Guilty Gear">
       <UniqueIdentifier>{36d28334-3e84-4185-a3a8-b684238a647f}</UniqueIdentifier>
     </Filter>
@@ -694,6 +691,12 @@
     <Filter Include="Games\Sega\Fatal Fury 2">
       <UniqueIdentifier>{18e9450b-2a32-423d-9a60-2fc7fe053800}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Games\Other Platforms\Mortal Kombat 3 %28Arcade%29">
+      <UniqueIdentifier>{95922bc3-cfb3-4ce5-99f4-69a5f605ed2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Other Platforms\Melty Blood Actress Again Current Code %28Steam/Community Port%29">
+      <UniqueIdentifier>{f137a86b-ea24-46d9-87ee-354ee6f2a295}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Game\Game_MVC2_D.cpp">
@@ -1163,6 +1166,9 @@
     </ClCompile>
     <ClCompile Include="WEBPfiles.cpp">
       <Filter>Palette file storage</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game_MK3_A.cpp">
+      <Filter>Games\Other Platforms\Mortal Kombat 3 %28Arcade%29</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2500,6 +2506,12 @@
     </ClInclude>
     <ClInclude Include="WEBPfiles.h">
       <Filter>Palette file storage</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game_MK3_A.h">
+      <Filter>Games\Other Platforms\Mortal Kombat 3 %28Arcade%29</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\MK3_A_DEF.h">
+      <Filter>Games\Other Platforms\Mortal Kombat 3 %28Arcade%29</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
