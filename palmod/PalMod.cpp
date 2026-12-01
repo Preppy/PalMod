@@ -146,6 +146,8 @@ BOOL CPalModApp::InitInstance()
 
 CPalModApp::~CPalModApp()
 {
+    OutputDebugString(L"Goodbye!\r\n");
+
     safe_delete(CurrGame);
 
     if (m_fPreviewWasCreatedAsPeer)

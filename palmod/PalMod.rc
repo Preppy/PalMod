@@ -91,14 +91,14 @@ BEGIN
     LTEXT           "Eidrian",IDC_STATIC,75,66,50,8
     LTEXT           "Current Core Creative Team",IDC_STATIC,7,79,125,8
     LTEXT           "Preppy",IDC_STATIC,23,92,50,8
-    LTEXT           "IceManual",IDC_STATIC,23,102,50,8
+    LTEXT           "RenGod",IDC_STATIC,23,102,50,8
     LTEXT           "TVIndustries",IDC_STATIC,75,92,50,8
     LTEXT           "mountainmanjed",IDC_STATIC,75,102,68,8
     LTEXT           "Additional Substantial Contributions",IDC_STATIC,7,115,166,8
     LTEXT           "Termi",IDC_STATIC,23,128,50,8
     LTEXT           "cosmic",IDC_STATIC,23,138,50,8
     LTEXT           "chloe",IDC_STATIC,75,128,50,8
-    LTEXT           "RenGod",IDC_STATIC,75,138,50,8
+    LTEXT           "IceManual",IDC_STATIC,75,138,50,8
     LTEXT           "Lui",IDC_STATIC,133,128,50,8
     LTEXT           "Hikari",IDC_STATIC,133,138,50,8
     LTEXT           "Game data and images copyright those respective companies.",IDC_STATIC,7,151,210,8
