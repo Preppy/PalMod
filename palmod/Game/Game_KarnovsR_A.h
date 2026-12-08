@@ -37,8 +37,8 @@ private:
         KarnovsR_A_UNITS_ARCADE,
         ARRAYSIZE(KarnovsR_A_UNITS_ARCADE),
         L"KarnovsE.txt",        // Extra filename
-        72,                     // Count of palettes listed in the header
-        0x65420,                // Lowest known location used for palettes
+        159,                    // Count of palettes listed in the header
+        0x13e82,                // Lowest known location used for palettes
     };
 
     static inline const sDirectoryLoadingData m_sFileLoadingData_Revolution =
@@ -65,8 +65,8 @@ private:
         KarnovsR_A_UNITS_REVOLUTION,
         ARRAYSIZE(KarnovsR_A_UNITS_REVOLUTION),
         L"KarnovsE.txt",        // Extra filename
-        152,                    // Count of palettes listed in the header
-        0x71000,                // Lowest known location used for palettes
+        227,                    // Count of palettes listed in the header
+        0x13e82,                // Lowest known location used for palettes
     };
 
 public:

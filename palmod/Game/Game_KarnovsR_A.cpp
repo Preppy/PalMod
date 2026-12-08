@@ -128,7 +128,7 @@ BOOL CGame_KarnovsR_A::UpdatePalImg(int Node01, int Node02, int Node03, int Node
                             iCollectionIndex = 0;
                         }                        
 
-                        int nWeakpointUnit = m_nTotalInternalUnits - 1;
+                        int nWeakpointUnit = m_nTotalInternalUnits - 5;
                         sDescTreeNode* unitWeakpoint = GetMainTree()->GetDescTree(nWeakpointUnit, -1);
 
                         if (wcscmp(unitWeakpoint->szDesc, k_krNameKey_WeakpointUnit) == 0)
