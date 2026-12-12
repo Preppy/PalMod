@@ -518,9 +518,9 @@ void CRegProc::LoadReg(eRegistryStoreID src)
 
             int nTranslation = 1;
             GetSz = sizeof(nTranslation);
-            if (RegQueryValueEx(hKey, L"PreviewZoom", 0, &RegType, reinterpret_cast<LPBYTE>(&nTranslation), &GetSz) == ERROR_SUCCESS)
+            if (RegQueryValueEx(hKey, c_prevZoomLevel, 0, &RegType, reinterpret_cast<LPBYTE>(&nTranslation), &GetSz) == ERROR_SUCCESS)
             {
-                m_PreviewSettings.dPreviewZoom = static_cast<double>(nTranslation);
+                memcpy(&m_PreviewSettings.dPreviewZoom, &nTranslation, sizeof(nTranslation));
             }
             else
             {
@@ -629,8 +629,9 @@ void CRegProc::SaveReg(eRegistryStoreID src)
                 RegSetValueEx(hKey, c_prevPreviewDropsArePalettes, 0, REG_DWORD, reinterpret_cast<LPBYTE>(&m_PreviewSettings.fPreviewDropIsPalette), sizeof(m_PreviewSettings.fPreviewDropIsPalette));
 
                 RegSetValueEx(hKey, c_prevAllowAutoPreviewFallback, 0, REG_DWORD, reinterpret_cast<LPBYTE>(&m_PreviewSettings.fAllowAutoPreviewFallback), sizeof(m_PreviewSettings.fAllowAutoPreviewFallback));
-                DWORD nTranslation = static_cast<DWORD>(m_PreviewSettings.dPreviewZoom);
-                RegSetValueEx(hKey, L"PreviewZoom", 0, REG_DWORD, reinterpret_cast<LPBYTE>(&nTranslation), sizeof(nTranslation));
+                DWORD nTranslation;
+                memcpy(&nTranslation , &m_PreviewSettings.dPreviewZoom, sizeof(nTranslation));
+                RegSetValueEx(hKey, c_prevZoomLevel, 0, REG_DWORD, reinterpret_cast<LPBYTE>(&nTranslation), sizeof(nTranslation));
                 break;
             }
 
@@ -670,9 +671,9 @@ RECT StrToRect(CString in_str)
     return out_rect;
 }
 
-const std::array<double, 6> CPalModZoom::m_nZoomSizes{ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+const std::array<float, 8> CPalModZoom::m_nZoomSizes{ 0.25, 0.50, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
 
-void CPalModZoom::IncrementZoom(double* fpPreviousZoom)
+void CPalModZoom::IncrementZoom(float* fpPreviousZoom)
 {
     int32_t nCurrentPosition = 0;
 
@@ -688,7 +689,7 @@ void CPalModZoom::IncrementZoom(double* fpPreviousZoom)
     *fpPreviousZoom = m_nZoomSizes[nCurrentPosition];
 }
 
-void CPalModZoom::DecrementZoom(double *fpPreviousZoom)
+void CPalModZoom::DecrementZoom(float*fpPreviousZoom)
 {
     int32_t nCurrentPosition = static_cast<int32_t>(m_nZoomSizes.size()) - 1;
 

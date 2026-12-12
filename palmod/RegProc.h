@@ -39,6 +39,8 @@ constexpr auto c_mainExtraFileCanaryKey = L"main_lastExtraFileSize_%s";
 constexpr auto c_nPrefSavePaletteToMemory = L"pref_ShouldSavePaletteToMemory";
 constexpr auto c_prevClickToFind = L"PreviewClickToFind";
 constexpr auto c_prevBlendMode = L"PreviewBlendMode";
+constexpr auto c_prevZoomLevel = L"PreviewZoom2";
+
 constexpr auto c_exportOFNValueName = L"pref_FavoriteExportIndex";
 constexpr auto c_exportBBCFOFNValueName = L"pref_FavoriteExportIndexWithBBCF";
 constexpr auto c_exportImageOFNValueName = L"pref_FavoriteImageExportIndex";
@@ -93,21 +95,21 @@ struct sPreviewWindowSettings
     BOOL fPreviewDropIsPalette = FALSE;
     BOOL fAllowAutoPreviewFallback = TRUE;
 
-    double dPreviewZoom = 0.0;
+    float dPreviewZoom = 0.0;
     BlendMode eBlendMode = BlendMode::Default;
 };
 
 class CPalModZoom
 {
 private:
-    static const std::array<double, 6> m_nZoomSizes;
+    static const std::array<float, 8> m_nZoomSizes;
 
 public:
-    static void IncrementZoom(double *fpPreviousZoom);
-    static void DecrementZoom(double *fpPreviousZoom);
+    static void IncrementZoom(float *fpPreviousZoom);
+    static void DecrementZoom(float *fpPreviousZoom);
 
-    static double GetMaximumZoomFactor() { return m_nZoomSizes[m_nZoomSizes.size() - 1]; };
-    static double GetValueAt(uint32_t nIndex) { return m_nZoomSizes[nIndex]; };
+    static float GetMaximumZoomFactor() { return m_nZoomSizes[m_nZoomSizes.size() - 1]; };
+    static float GetValueAt(uint32_t nIndex) { return m_nZoomSizes[nIndex]; };
     static size_t GetZoomListSize() { return m_nZoomSizes.size(); };
 };
 

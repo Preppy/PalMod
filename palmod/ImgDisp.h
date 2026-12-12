@@ -34,7 +34,6 @@ class CImgDisp : public CWnd
 {
 private:
     CDC* m_MainDC = nullptr;
-    CDC* m_ImageDC = nullptr;
 
     CScrollBar m_HScroll;
     CScrollBar m_VScroll;
@@ -158,7 +157,7 @@ public:
 
     bool GetDisplayedTextureForLayer(size_t nLayer, sTextureData& texture);
     
-    void SetZoom(double fpNewZoom)
+    void SetZoom(float fpNewZoom)
     {
         if ((fpNewZoom != 0) &&
             (m_Settings.dPreviewZoom != fpNewZoom))
@@ -169,7 +168,7 @@ public:
         }
     };
 
-    double GetZoom() const { return m_Settings.dPreviewZoom; };
+    float GetZoom() const { return m_Settings.dPreviewZoom; };
 
     BOOL LoadBGBmp(LPCWSTR pszBmpLoc);
     void SetBGBmpPath(LPCWSTR pszBmpLoc) { m_Settings.strPreviewBGBMPPath = pszBmpLoc; };

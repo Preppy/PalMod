@@ -305,8 +305,8 @@
 #define ID_FILE_CROSSPATCH_DCPS2        32786
 #define ID_FILE_PATCH                   32787
 #define ID_ZOOM_6X                      32788
-#define ID_ZOOM_7X                      32789
-#define ID_ZOOM_8X                      32790
+#define ID_ZOOM_HALFX                   32789
+#define ID_ZOOM_QUARTERX                32790
 #define ID_ABOUT_README                 32791
 #define ID_ABOUT_PALMODSITE             32792
 #define ID_EDIT_SELECTALL               32793

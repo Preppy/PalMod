@@ -20,8 +20,12 @@ CImgDisp::~CImgDisp()
 
     ClearAllImages();
 
+    if (m_MainDC)
+    {
+        m_MainDC->DeleteDC();
+    }
+
     safe_delete(m_MainDC);
-    safe_delete(m_ImageDC);
 
     DeleteObject(m_hBmp);
 }
@@ -469,7 +473,7 @@ BOOL CImgDisp::CanForceBGBitmapAvailable()
     }
 
     return m_fIsBGAvail; 
-};
+}
 
 void CImgDisp::InitDC(CPaintDC& PaintDC)
 {
@@ -478,10 +482,8 @@ void CImgDisp::InitDC(CPaintDC& PaintDC)
     if (fNeedFirstInit)
     {
         m_MainDC = new CDC;
-        m_ImageDC = new CDC;
 
         m_MainDC->CreateCompatibleDC(&PaintDC);
-        m_ImageDC->CreateCompatibleDC(&PaintDC);
 
         fNeedFirstInit = false;
 
@@ -538,19 +540,19 @@ void CImgDisp::ModifySrcRect()
 
     // start with the ingredients
     // preview window size
-    strMsg.Format(L"CImgDisp::ModifySrcRect:\r\n\tViewportDimensions: %u x %u\r\n", ViewportDimensions.width, ViewportDimensions.height);
+    strMsg.Format(L"CImgDisp::ModifySrcRect:\r\n\tViewportDimensions: %i x %i\r\n", ViewportDimensions.width, ViewportDimensions.height);
     OutputDebugString(strMsg.GetString());
     strMsg.Format(L"\tImageOffsets: %i x %i\r\n", m_ImageOffsets.x, m_ImageOffsets.y);
     OutputDebugString(strMsg.GetString());
     // preview being displayed
-    strMsg.Format(L"\tPreviewDimensions: %u x %u\r\n", m_PreviewDimensions.width, m_PreviewDimensions.height);
+    strMsg.Format(L"\tPreviewDimensions: %i x %i\r\n", m_PreviewDimensions.width, m_PreviewDimensions.height);
     OutputDebugString(strMsg.GetString());
     strMsg.Format(L"\tZoom: %f\r\n", m_Settings.dPreviewZoom);
     OutputDebugString(strMsg.GetString());
 
     if (m_Settings.dPreviewZoom != 1.0)
     {
-        strMsg.Format(L"\t\tIdeal zoomed output: %u x %u\r\n", static_cast<int>(m_Settings.dPreviewZoom * m_PreviewDimensions.width), static_cast<int>(m_Settings.dPreviewZoom * m_PreviewDimensions.height));
+        strMsg.Format(L"\t\tIdeal zoomed output: %i x %i\r\n", static_cast<int>(m_Settings.dPreviewZoom * m_PreviewDimensions.width), static_cast<int>(m_Settings.dPreviewZoom * m_PreviewDimensions.height));
         OutputDebugString(strMsg.GetString());
     }
 
@@ -590,14 +592,21 @@ void CImgDisp::DrawMainBG()
 
         if (!m_Settings.fTileBG && !m_Settings.fUseBGCol && CanForceBGBitmapAvailable())
         {
-            m_ImageDC->SelectObject(&m_BGBitmap);
+            CPaintDC PaintDC(this);
+            CDC backgroundImageDC;
+
+            backgroundImageDC.CreateCompatibleDC(&PaintDC);
+
+            backgroundImageDC.SelectObject(&m_BGBitmap);
 
             m_MainDC->BitBlt(
                 (m_MainLayout.width / 2) - (m_BGBmpDimensions.width / 2) + m_Settings.nBGBMPOffsets.x,
                 (m_MainLayout.height / 2) - (m_BGBmpDimensions.height / 2) + m_Settings.nBGBMPOffsets.y,
                 m_BGBmpDimensions.width, m_BGBmpDimensions.height,
-                m_ImageDC,
+                &backgroundImageDC,
                 0, 0, SRCCOPY);
+
+            backgroundImageDC.DeleteDC();
         }
     }
 }
@@ -645,17 +654,53 @@ void CImgDisp::Redraw()
     {
         CClientDC* cdc = new CClientDC(this);
 
-        cdc->StretchBlt(
-            m_rViewportRct.left,
-            m_rViewportRct.top,
-            m_rViewportRct.right,
-            m_rViewportRct.bottom,
-            m_MainDC,
-            m_rSrcRct.left,
-            m_rSrcRct.top,
-            m_rSrcRct.right - m_rSrcRct.left,
-            m_rSrcRct.bottom - m_rSrcRct.top,
-            SRCCOPY);
+        // if we're going to underflow, double buffer the paint
+        if (m_nImgAmt && (m_Settings.dPreviewZoom < 1.0))
+        {
+            CPaintDC paintDC(this);
+            CDC memDC;
+            memDC.CreateCompatibleDC(&paintDC);
+
+            CBitmap bgBuffer;
+            bgBuffer.CreateCompatibleBitmap(&paintDC, m_MainLayout.width, m_MainLayout.height);
+            CBitmap* pOldBGBitmap = memDC.SelectObject(&bgBuffer);
+
+            // since we underflow, fill all space with the bg color
+            memDC.FillSolidRect(CRect(0, 0, m_MainLayout.width, m_MainLayout.height), m_Settings.prev_bgcol);
+
+            // paint the image + img background if any 
+            memDC.StretchBlt(
+                m_rViewportRct.left,
+                m_rViewportRct.top,
+                m_rViewportRct.right,
+                m_rViewportRct.bottom,
+                m_MainDC,
+                m_rSrcRct.left,
+                m_rSrcRct.top,
+                m_rSrcRct.right - m_rSrcRct.left,
+                m_rSrcRct.bottom - m_rSrcRct.top,
+                SRCCOPY);
+
+            cdc->BitBlt(0, 0, m_MainLayout.width, m_MainLayout.height, &memDC, 0, 0, SRCCOPY);
+
+            memDC.SelectObject(pOldBGBitmap);
+            bgBuffer.DeleteObject();
+            memDC.DeleteDC();
+        }
+        else
+        {
+            cdc->StretchBlt(
+                m_rViewportRct.left,
+                m_rViewportRct.top,
+                m_rViewportRct.right,
+                m_rViewportRct.bottom,
+                m_MainDC,
+                m_rSrcRct.left,
+                m_rSrcRct.top,
+                m_rSrcRct.right - m_rSrcRct.left,
+                m_rSrcRct.bottom - m_rSrcRct.top,
+                SRCCOPY);
+        }
 
         safe_delete(cdc);
     }
@@ -676,7 +721,7 @@ void CImgDisp::OnPaint()
 
 BOOL CImgDisp::OnEraseBkgnd(CDC* /* pDC */ )
 {
-    return FALSE;
+    return 1;
 }
 
 void CImgDisp::OnSize(UINT nType, int cx, int cy)

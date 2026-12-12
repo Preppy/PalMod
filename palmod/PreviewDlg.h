@@ -19,7 +19,7 @@ private:
 
     void SubZoom();
     void AddZoom();
-    void UpdateZoomSetting(double fpNewZoom);
+    void UpdateZoomSetting(float fpNewZoom);
 
 public:
     CPreviewDlg(CWnd* pParent = NULL);   // standard constructor
@@ -45,14 +45,17 @@ public:
     afx_msg void OnShowWindow(BOOL fShow, UINT nStatus);
     afx_msg void OnSize(UINT nType, int cx, int cy);
     afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
+    afx_msg void OnZoomQuarterx() { UpdateZoomSetting(0.25); };
+    afx_msg void OnZoomHalfx() { UpdateZoomSetting(0.50); };
     afx_msg void OnZoom1x() { UpdateZoomSetting(1.0); };
     afx_msg void OnZoom2x() { UpdateZoomSetting(2.0); };
     afx_msg void OnZoom3x() { UpdateZoomSetting(3.0); };
     afx_msg void OnZoom4x() { UpdateZoomSetting(4.0); };
     afx_msg void OnZoom5x() { UpdateZoomSetting(5.0); };
     afx_msg void OnZoom6x() { UpdateZoomSetting(6.0); };
-    afx_msg void OnZoom7x() { UpdateZoomSetting(7.0); };
-    afx_msg void OnZoom8x() { UpdateZoomSetting(8.0); };
+    // Removed: very large
+    //afx_msg void OnZoom7x() { UpdateZoomSetting(7.0); };
+    //afx_msg void OnZoom8x() { UpdateZoomSetting(8.0); };
 
     afx_msg void OnSetOutputBackgroundColor();
     afx_msg void OnSetOutputForce256ColorPNG();
