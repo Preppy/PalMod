@@ -68,7 +68,8 @@ protected:
     uint32_t m_nSrcPalStart[MAX_PALETTES_DISPLAYABLE] = { 0 };
     uint32_t m_nSrcPalAmt[MAX_PALETTES_DISPLAYABLE] = { 0 };
     uint32_t m_nSrcPalInc[MAX_PALETTES_DISPLAYABLE] = { 0 };
-    uint32_t m_nSelectedPaletteIndex = 0;
+    // If the users advances to Export Preview, this is the index we will set as default
+    uint32_t m_nSelectedPaletteCBIndex = 0;
 
     ColMode m_CurrColMode = ColMode::COLMODE_RGB444_BE;
     sImgTicket* m_CurrImgTicket = nullptr;
@@ -264,7 +265,7 @@ public:
     uint32_t GetCurrentPaletteIncrement() const { return m_nSrcPalInc[0]; };
     eImageOutputSpriteDisplay GetImgDispType() const { return m_DisplayType; };
     uint32_t GetImgOutPalAmt() const { return m_nSrcPalAmt[0]; };
-    uint32_t GetSelectedPaletteIndex() const { return m_nSelectedPaletteIndex; };
+    uint32_t GetSelectedPaletteCBIndex() const { return m_nSelectedPaletteCBIndex; };
 
     const std::vector<LPCWSTR> GetButtonDescSet() { return m_pButtonLabelSet; };
 

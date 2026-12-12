@@ -907,8 +907,17 @@ BOOL CGameClassPerUnitPerFile::UpdatePalImg(int Node01, int Node02, int Node03, 
             // will also contain a full palette set.  If the palette set is instead spread one palette per node, this logic
             // will need to be updated.
             //const int nPaletteSetOfInterest = static_cast<int>(floor(static_cast<double>(nFilePalId) / static_cast<double>(GetBasicPaletteListSizeForUnit(CharacterNode->uUnitId))));
+            nSrcAmt = static_cast<uint32_t>(m_pButtonLabelSet.size());
             nSrcStart = CharacterNode->uPalId - nFilePalId;
             nSelectedPaletteIndex = CharacterNode->uPalId;
+            if (nSrcAmt &&
+                (nSelectedPaletteIndex > nSrcAmt))
+            {
+                // handle multiple sets as in Left/Right
+                nSrcStart += static_cast<uint32_t>(floor(nSelectedPaletteIndex / nSrcAmt)) * nSrcAmt;
+                nSelectedPaletteIndex = nSelectedPaletteIndex % nSrcAmt;
+            }
+
             nImgUnitId = m_psCurrentGameLoadingData->srgLoadingData.at(nFileUnitId).nImageUnitIndex;
             nTargetImgId = m_psCurrentGameLoadingData->srgLoadingData.at(nFileUnitId).nImagePreviewIndex;
 
@@ -925,8 +934,6 @@ BOOL CGameClassPerUnitPerFile::UpdatePalImg(int Node01, int Node02, int Node03, 
                     nTargetImgId = m_psCurrentGameLoadingData->srgLoadingData.at(nFileUnitId).prgBasicPalettes.at(nFilePalId).indexImageSprite;
                 }
             }
-
-            nSrcAmt = static_cast<uint32_t>(m_pButtonLabelSet.size());
 
             nNodeIncrement = 1;
         }

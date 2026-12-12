@@ -52,7 +52,7 @@ void CImgOutDlg::InitCoreData()
     m_DumpBmp.m_pppPalettes = CurrGame->CreateImgOutPal();
     m_DumpBmp.m_nPalAmt = CurrGame->GetImgOutPalAmt();
     m_DumpBmp.DispType = CurrGame->GetImgDispType();
-    m_PaletteIndexCB = CurrGame->GetSelectedPaletteIndex();
+    m_PaletteIndexCB = CurrGame->GetSelectedPaletteCBIndex();
 
     m_nPalAmt = m_DumpBmp.m_nPalAmt;
 
@@ -87,16 +87,21 @@ BOOL CImgOutDlg::OnInitDialog()
 
     m_CB_Amt.AddString(L"1"); // always show 1
 
-    tmp_str.Format(L"CImgOutDlg::OnInitDialog: preparing to show up to %u sprites. Selection %u will be set as active.\n", m_nPalAmt, CurrGame->GetSelectedPaletteIndex());
+    tmp_str.Format(L"CImgOutDlg::OnInitDialog: preparing to show up to %u sprites. Selection %u will be set as active.\n", m_nPalAmt, CurrGame->GetSelectedPaletteCBIndex());
     OutputDebugString(tmp_str);
 
     // Update here as needed to add new division options
     switch (m_nPalAmt)
     {
         default:
+#ifdef DEBUG
+            MessageBox(L"Warning: unsupported output amount.  Please fix.", L"Debug error", MB_ICONWARNING);
+#endif
             OutputDebugString(L"WARNING BUGBUG: This palette count is not supported in CImgOutDlg::OnInitDialog yet!\n");
             OutputDebugString(L"WARNING BUGBUG: You may want to update CImgDumpBmp::GetMaxImagesPerLine as well!\n");
             __fallthrough;
+        case 40:
+            // this is for UNI2: unclear what the divisions are so just go with 1
         case 1:
             // By default, we export out only the one sprite
             m_CB_Amt.EnableWindow(FALSE);
@@ -257,7 +262,6 @@ BOOL CImgOutDlg::OnMouseWheel(UINT /* nFlags */, short zDelta, CPoint /* pt */)
     return TRUE;
 }
 
-
 void CImgOutDlg::AddZoom()
 {
     const int nCurrZoomIndex = m_CB_Zoom.GetCurSel() + 1;
@@ -338,7 +342,7 @@ void CImgOutDlg::OnShowWindow(BOOL fShow, UINT nStatus)
 
     // Should be impossible for this to be null in the image export path, but hey why not check
     CGameClass* CurrGame = GetHost()->GetCurrGame();
-    m_CB_Pal.SetCurSel(CurrGame ? CurrGame->GetSelectedPaletteIndex() : 0);
+    m_CB_Pal.SetCurSel(CurrGame ? CurrGame->GetSelectedPaletteCBIndex() : 0);
 
     OnCbnSelchangeAmt();
 

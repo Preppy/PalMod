@@ -594,16 +594,19 @@ void CGameClass::SetSourcePal(uint32_t nIndex, uint32_t nUnitId, uint32_t nStart
     m_nSrcPalAmt[nIndex] = nAmt;
     m_nSrcPalInc[nIndex] = nInc;
 
+    // If Start+Index is greater than amount, that implies we're in a secondary
+    // node and not in the primary node.  If that happens, go to else
     if (nSelectedPaletteIndex < nAmt)
     {
-        m_nSelectedPaletteIndex = nSelectedPaletteIndex;
+        m_nSelectedPaletteCBIndex = nSelectedPaletteIndex;
     }
     else
     {
         // The change to add in using a selected palette instead of always 0 is very invasive.
         // As such, catch paths that still need to be validated here.
         // Update the calling code to set an index within bounds
-        m_nSelectedPaletteIndex = 0;
+        OutputDebugString(L"Probable ERROR: selected combobox index is greater than the expected palette set!\r\n");
+        m_nSelectedPaletteCBIndex = 0;
     }
 }
 
