@@ -47,6 +47,7 @@ public:
     afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
     afx_msg void OnZoomQuarterx() { UpdateZoomSetting(0.25); };
     afx_msg void OnZoomHalfx() { UpdateZoomSetting(0.50); };
+    afx_msg void OnZoomThreeQuarterx() { UpdateZoomSetting(0.75); };
     afx_msg void OnZoom1x() { UpdateZoomSetting(1.0); };
     afx_msg void OnZoom2x() { UpdateZoomSetting(2.0); };
     afx_msg void OnZoom3x() { UpdateZoomSetting(3.0); };

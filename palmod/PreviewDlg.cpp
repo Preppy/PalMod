@@ -38,6 +38,7 @@ BEGIN_MESSAGE_MAP(CPreviewDlg, CDialog)
 
     ON_COMMAND(ID_ZOOM_QUARTERX, &CPreviewDlg::OnZoomQuarterx)
     ON_COMMAND(ID_ZOOM_HALFX, &CPreviewDlg::OnZoomHalfx)
+    ON_COMMAND(ID_ZOOM_THREEQUARTERX, &CPreviewDlg::OnZoomThreeQuarterx)
     ON_COMMAND(ID_ZOOM_1X, &CPreviewDlg::OnZoom1x)
     ON_COMMAND(ID_ZOOM_2X, &CPreviewDlg::OnZoom2x)
     ON_COMMAND(ID_ZOOM_3X, &CPreviewDlg::OnZoom3x)
@@ -517,6 +518,7 @@ void CPreviewDlg::OnInitMenuPopup(CMenu* pPopupMenu, UINT nIndex, BOOL fSysMenu)
         const float fpCurrZoom = m_ImgDisp.GetZoom();
         pZoomMenu->CheckMenuItem(ID_ZOOM_QUARTERX, MF_BYCOMMAND | ((fpCurrZoom == 0.25) ? MF_CHECKED : MF_UNCHECKED));
         pZoomMenu->CheckMenuItem(ID_ZOOM_HALFX, MF_BYCOMMAND | ((fpCurrZoom == 0.50) ? MF_CHECKED : MF_UNCHECKED));
+        pZoomMenu->CheckMenuItem(ID_ZOOM_THREEQUARTERX, MF_BYCOMMAND | ((fpCurrZoom == 0.75) ? MF_CHECKED : MF_UNCHECKED));
         pZoomMenu->CheckMenuItem(ID_ZOOM_1X, MF_BYCOMMAND | ((fpCurrZoom == 1.0) ? MF_CHECKED : MF_UNCHECKED));
         pZoomMenu->CheckMenuItem(ID_ZOOM_2X, MF_BYCOMMAND | ((fpCurrZoom == 2.0) ? MF_CHECKED : MF_UNCHECKED));
         pZoomMenu->CheckMenuItem(ID_ZOOM_3X, MF_BYCOMMAND | ((fpCurrZoom == 3.0) ? MF_CHECKED : MF_UNCHECKED));
@@ -606,6 +608,7 @@ void CPreviewDlg::UpdateZoomSetting(float fpNewZoom)
     CMenu* pSettMenu = GetMenu()->GetSubMenu(2); //2 = zoom menu
     pSettMenu->CheckMenuItem(ID_ZOOM_QUARTERX, MF_BYCOMMAND | ((fpNewZoom == 0.25) ? MF_CHECKED : MF_UNCHECKED));
     pSettMenu->CheckMenuItem(ID_ZOOM_HALFX, MF_BYCOMMAND | ((fpNewZoom == 0.50) ? MF_CHECKED : MF_UNCHECKED));
+    pSettMenu->CheckMenuItem(ID_ZOOM_THREEQUARTERX, MF_BYCOMMAND | ((fpNewZoom == 0.75) ? MF_CHECKED : MF_UNCHECKED));
     pSettMenu->CheckMenuItem(ID_ZOOM_1X, MF_BYCOMMAND | ((fpNewZoom == 1.0) ? MF_CHECKED : MF_UNCHECKED));
     pSettMenu->CheckMenuItem(ID_ZOOM_2X, MF_BYCOMMAND | ((fpNewZoom == 2.0) ? MF_CHECKED : MF_UNCHECKED));
     pSettMenu->CheckMenuItem(ID_ZOOM_3X, MF_BYCOMMAND | ((fpNewZoom == 3.0) ? MF_CHECKED : MF_UNCHECKED));

@@ -975,6 +975,7 @@ BEGIN
     BEGIN
         MENUITEM "&1/4x",                       ID_ZOOM_QUARTERX
         MENUITEM "&1/2x",                       ID_ZOOM_HALFX
+        MENUITEM "&3/4x",                       ID_ZOOM_THREEQUARTERX
         MENUITEM "&1x",                         ID_ZOOM_1X
         MENUITEM "&2x",                         ID_ZOOM_2X
         MENUITEM "&3x",                         ID_ZOOM_3X

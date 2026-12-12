@@ -287,6 +287,7 @@
 #define ID_INDICATOR_MAIN               32760
 #define ID_INDICATOR_EXTRA              32761
 #define ID_INDICATOR_ALT                32762
+#define ID_ZOOM_THREEQUARTERX           32770
 #define ID_FILE_LOADDIRECTORY           32771
 #define ID_LOADDIRECTORY_MARVELVSCAPCOM2 32772
 #define ID_LD_MVC2DCUSA                 32773

@@ -671,7 +671,7 @@ RECT StrToRect(CString in_str)
     return out_rect;
 }
 
-const std::array<float, 8> CPalModZoom::m_nZoomSizes{ 0.25, 0.50, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+const std::array<float, 9> CPalModZoom::m_nZoomSizes{ 0.25, 0.50, 0.75, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
 
 void CPalModZoom::IncrementZoom(float* fpPreviousZoom)
 {

@@ -102,7 +102,7 @@ struct sPreviewWindowSettings
 class CPalModZoom
 {
 private:
-    static const std::array<float, 8> m_nZoomSizes;
+    static const std::array<float, 9> m_nZoomSizes;
 
 public:
     static void IncrementZoom(float *fpPreviousZoom);
