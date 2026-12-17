@@ -55,6 +55,7 @@
 #include "Game_GGXXACR_P.h"
 #include "Game_GGXXR_S.h"
 #include "Game_GUNDAM_SNES.h"
+#include "Game_GuiltyGearXAE_GBA.h"
 #include "Game_HIppo_GBA.h"
 #include "Game_HSF2_A.h"
 #include "Game_JChan_A.h"
@@ -208,7 +209,7 @@
 bool GameFlagIsForImageViewer(SupportedGamesList nGameFlag) { return (nGameFlag == ImageViewer_PNG) || (nGameFlag == ImageViewer_RAW); };
 
 // When you add or change the data here, please also update the Read Me with that data.
-static_assert(NUM_GAMES == 306, "Increment after deciding whether to add the new game to the Read Me.");
+static_assert(NUM_GAMES == 307, "Increment after deciding whether to add the new game to the Read Me.");
 
 namespace KnownGameInfo
 {
@@ -284,6 +285,7 @@ namespace KnownGameInfo
     CGameClass* Make_GGXXR_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_GGXXR_S(nConfirmedROMSize); }
     CGameClass* Make_Gowcaizer_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_Gowcaizer_A(nConfirmedROMSize); }
     CGameClass* Make_GUNDAM_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_GUNDAM_SNES(nConfirmedROMSize); }
+    CGameClass* Make_GuiltyGearXAE_GBA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_GuiltyGearXAE_GBA(nConfirmedROMSize); }
     CGameClass* Make_HIppo_GBA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_HIppo_GBA(nConfirmedROMSize); }
     CGameClass* Make_HSF2_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_HSF2_A(nConfirmedROMSize); }
     CGameClass* Make_HSF2_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_HSF2_S(nConfirmedROMSize); }
@@ -1039,6 +1041,14 @@ namespace KnownGameInfo
             Make_GUNDAM_SNES,
             CGame_GUNDAM_SNES::GetRule,
         },
+        {
+            GuiltyGearXAE_GBA,
+            L"Guilty Gear X - Advance Edition (GBA)",
+            { GuiltyGearXAE_GBA,      L"Guilty Gear X - Advance Edition", L"Guilty Gear X - Advance Edition (GBA)|Guilty Gear X - Advance Edition (USA).gba;Guilty Gear X - Advance Edition (Europe).gba|", GamePlatform::Nintendo, GameSeries::Nintendo_GBA },
+            Make_GuiltyGearXAE_GBA,
+            CGame_GuiltyGearXAE_GBA::GetRule,
+        },
+        
         {
             HIppo_GBA,
             L"Hajime no Ippo - The Fighting! (Japan GBA)",
@@ -2855,7 +2865,7 @@ namespace KnownGameInfo
         },
     };
 
-    static_assert(NUM_GAMES == 306, "New GameID defined: please update GameRegistry with the associated data.");
+    static_assert(NUM_GAMES == 307, "New GameID defined: please update GameRegistry with the associated data.");
 
     std::vector<CoreGameData> GameRegistry;
 

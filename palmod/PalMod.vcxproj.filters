@@ -43,54 +43,6 @@
     <Filter Include="Games\Nintendo">
       <UniqueIdentifier>{b03bb639-d714-4d8f-b664-84b1bc5fc6d6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Games\Nintendo\Fatal Fury Special %28SNES%29">
-      <UniqueIdentifier>{e923f483-9252-4955-9dd2-53b0b2448939}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\MSH: War of the Gems %28SNES%29">
-      <UniqueIdentifier>{d80c3add-38ff-46ee-9ac0-dff64814be18}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\TMNT: Tournament Fighters %28SNES%29">
-      <UniqueIdentifier>{74c4ecd9-a85c-4dc0-ad9f-393507bbf6d6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\X-Men Mutant Apocalypse %28SNES%29">
-      <UniqueIdentifier>{8a9495c5-5e7c-4d0b-836f-0496317d6da1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\DBZ Hyper Dimension %28SNES%29">
-      <UniqueIdentifier>{c66fd94c-52b1-430c-9353-18f95a2d217e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\MMPR: TFE %28SNES%29">
-      <UniqueIdentifier>{90c0e8ff-821b-4e54-a53c-bcaae5916403}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Bleach DS %28NDS%29">
-      <UniqueIdentifier>{2188a85d-12e7-4b62-a7bd-8ceea29c95e8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Mega Man X2 %28SNES%29">
-      <UniqueIdentifier>{d96afcbe-5807-4584-8bd8-3d65cb6c2bc7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Mega Man X3 %28SNES%29">
-      <UniqueIdentifier>{4b9c1e94-852d-419e-a68e-6f73f414bf78}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Mega Man X %28SNES%29">
-      <UniqueIdentifier>{b5bf73f8-84db-4a1c-b488-826c8f24b470}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Killer Instinct %28SNES%29">
-      <UniqueIdentifier>{4c2a078b-795a-47f5-9d20-36f3ad47a2c9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Ranma 1/2: Hard Battle %28SNES%29">
-      <UniqueIdentifier>{3637f834-52c4-4fbf-93a8-f818875ec489}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Ranma 1/2: Chougi Ranbu Hen %28SNES%29">
-      <UniqueIdentifier>{7c193ad6-86f0-446d-8faf-5abe2c907466}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Super Variable Geo %28SNES%29">
-      <UniqueIdentifier>{cc79006a-3cd0-483b-9c08-3f10e7a02e43}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Battle Master: Kyuukyoku no Senshitachi %28SNES%29">
-      <UniqueIdentifier>{21188710-e735-4fe0-b115-7febdc5eb14f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Clay Fighter: TE %28SNES%29">
-      <UniqueIdentifier>{8fce122e-fa29-4397-8fe1-518222d624ff}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Games\Other Platforms">
       <UniqueIdentifier>{3e8ed08b-6c31-4d0d-affc-0f6a12a8dcb7}</UniqueIdentifier>
     </Filter>
@@ -244,17 +196,11 @@
     <Filter Include="Games\Capcom Games\Super Puzzle Fighter II">
       <UniqueIdentifier>{98c51f41-36e2-4769-8cf5-dcb88ba4c42c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Games\Nintendo\Bishoujo Senshi Sailor Moon S: JR %28SNES%29">
-      <UniqueIdentifier>{55bca72e-2dd2-4bf2-af00-62e26d2721b8}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Games\Other Platforms\Martial Masters %28PGM%29">
       <UniqueIdentifier>{ed9004e4-2654-4d5b-be58-e2e47c5d96e7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Other Platforms\Million Arthur Arcana Blood %28Steam%29">
       <UniqueIdentifier>{79496fa5-500a-4265-aac3-90fe829b3c8e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Jojo%27s RPG %28SNES%29">
-      <UniqueIdentifier>{e6d0d154-b499-48b9-a46c-c5dc756c54f2}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Other Platforms\Guilty Gear\GGXX #Reload %28Steam/Community port%29">
       <UniqueIdentifier>{4e591552-6c79-4619-971f-25b5b69225db}</UniqueIdentifier>
@@ -268,35 +214,14 @@
     <Filter Include="Games\Capcom Games\Cyberbots_A">
       <UniqueIdentifier>{c49acc1e-949a-46a9-80fe-c5c10aff749f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Games\Nintendo\Dragon Ball Z: Extreme Butoden %283DS%29">
-      <UniqueIdentifier>{b8194938-59ce-48f0-9222-81ed6e663c49}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Games\Other Platforms\Melty Blood Type Lumina %28Steam%29">
       <UniqueIdentifier>{88ab9e2e-293c-4498-a53e-29040db87191}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Mortal Kombat 1 %28SNES%29">
-      <UniqueIdentifier>{371b5417-1e3d-4b88-b364-8b69b874cea2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Mortal Kombat 2 %28SNES%29">
-      <UniqueIdentifier>{051029cf-bb7f-4f1b-93f4-d29f56aa9eec}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Shaq Fu %28SNES%29">
-      <UniqueIdentifier>{4e148aee-15c3-4fac-96a7-4e6398442d48}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Ultimate Mortal Kombat 3 %28SNES%29">
-      <UniqueIdentifier>{df923a13-addb-4215-9433-314f536ba837}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Capcom Games\Vampire Hunter_A">
       <UniqueIdentifier>{671459a5-fde0-4709-b487-27b2b5495d98}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Capcom Games\Vampire Night Warriors_A">
       <UniqueIdentifier>{1f22d570-9706-467c-b227-56f0b2ca667b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Justice League Task Force %28SNES%29">
-      <UniqueIdentifier>{d91ac85f-5204-43c2-849f-b300b60a3bf3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Ultimate Mortal Kombat 3 %28DS%29">
-      <UniqueIdentifier>{bf82d014-a0fe-4e32-9ec5-ad44a0a7419f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Other Platforms\BlazBlu CF">
       <UniqueIdentifier>{78738e53-d714-499e-956f-451d4f6db1a2}</UniqueIdentifier>
@@ -313,17 +238,11 @@
     <Filter Include="Games\Other Platforms\Persona 4 Arena\Persona 4 Arena Ultimax 2.0 %28NESICA%29">
       <UniqueIdentifier>{7fd4a326-69f3-49f7-884e-98b93bfc1d70}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Games\Nintendo\Guilty Gear Dust Strikers %28NDS%29">
-      <UniqueIdentifier>{477db182-4f4b-4f1c-988a-5f43884236d1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Games\Other Platforms\Mighty Warriors">
       <UniqueIdentifier>{7a52bc90-482d-4899-9a9d-2532a932caa4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Capcom Games\Capcom vs SNK 1 %28Arcade%29">
       <UniqueIdentifier>{b150bd9f-136b-446c-98ee-e94e676bb176}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Primal Rage %28SNES%29">
-      <UniqueIdentifier>{ad3d95c2-262b-499e-aa77-b020e70b2b76}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Other Platforms\Avengers in Galactic Storm">
       <UniqueIdentifier>{f2b326a1-4e20-4f99-a448-93d9bade97fe}</UniqueIdentifier>
@@ -336,9 +255,6 @@
     </Filter>
     <Filter Include="Games\Other Platforms\Aquapazza Aquaplus %28PS3%29">
       <UniqueIdentifier>{fdaa89bd-da83-4493-9a9c-05b42caea4dd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Gundam Endless Duel %28SNES%29">
-      <UniqueIdentifier>{e8835cfd-2974-45fb-8fdc-2a63b9b76d73}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Other Platforms\Nitroplus Blasterz">
       <UniqueIdentifier>{6e19eced-02c3-4453-9c45-88228ad1240f}</UniqueIdentifier>
@@ -376,17 +292,11 @@
     <Filter Include="Games\Other Platforms\Street Fighter the Movie %28Arcade%29">
       <UniqueIdentifier>{854b731d-b132-449b-a3c1-4a2c23a7c1b8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Games\Nintendo\Hajime no Ippo %28GBA%29">
-      <UniqueIdentifier>{e5b3fb60-9ba0-4275-b2a0-b20a4fcf2760}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Games\Other Platforms\Guilty Gear\GGXX ACP %28Wii%29">
       <UniqueIdentifier>{7e2cc17a-99b5-42ec-9ff7-3849ec4693c3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Palette file storage">
       <UniqueIdentifier>{15ccba13-200c-4fe3-8c89-497c84fde2c9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Tekken Advance %28GBA%29">
-      <UniqueIdentifier>{0bb30a4a-ef25-4936-8ae2-07c95e94c901}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Capcom Games\MVC_P">
       <UniqueIdentifier>{178a1970-d6c0-4c1a-a093-5d02c22eeff3}</UniqueIdentifier>
@@ -411,9 +321,6 @@
     </Filter>
     <Filter Include="Games\Other Platforms\Mortal Kombat 1 %28Arcade%29">
       <UniqueIdentifier>{e398fce3-e153-4103-b8ca-8aa1b39d18e8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\King of Fighters EX2: Howling Blood %28GBA%29">
-      <UniqueIdentifier>{5ba091d1-fa30-4e7a-a01c-42af5dec20fc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Capcom Games\Capcom Fighting Evolution %28PS2%29">
       <UniqueIdentifier>{cd1663e9-9cf7-4746-b2d2-295ea95d6c5e}</UniqueIdentifier>
@@ -441,9 +348,6 @@
     </Filter>
     <Filter Include="Games\Other Platforms\Daraku %28Psikyo%29">
       <UniqueIdentifier>{91444729-2d74-49b1-bc85-321d2b7148cb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Fighters History 3 %28SNES%29">
-      <UniqueIdentifier>{73164b62-b21a-4eb7-b8f2-bd88b32b85fc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Sega\Virtua Fighter 2 %28Genesis%29">
       <UniqueIdentifier>{d2b0a483-bb22-4e0d-a5fb-d341928adb67}</UniqueIdentifier>
@@ -474,9 +378,6 @@
     </Filter>
     <Filter Include="Games\Other Platforms\ReallyReal%27s MBTL Expansion Pack %28Steam%29">
       <UniqueIdentifier>{04df716d-bc5b-4142-9c8e-82d4ed014966}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Games\Nintendo\Super Street Fighter 2 %28SNES%29">
-      <UniqueIdentifier>{086881c3-f94f-4f32-a9c2-d66b3b8ff43e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Games\Other Platforms\Blade Strangers %28Steam%29">
       <UniqueIdentifier>{ee69ade7-7f78-44b7-96f4-c2dff98be1ce}</UniqueIdentifier>
@@ -696,6 +597,117 @@
     </Filter>
     <Filter Include="Games\Other Platforms\Melty Blood Actress Again Current Code %28Steam/Community Port%29">
       <UniqueIdentifier>{f137a86b-ea24-46d9-87ee-354ee6f2a295}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\GBA">
+      <UniqueIdentifier>{12edd828-e64c-48ab-be04-b44fcc40ef96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES">
+      <UniqueIdentifier>{4e61fc9e-f427-4fe3-8cee-786a8b22323c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Super Variable Geo %28SNES%29">
+      <UniqueIdentifier>{cc79006a-3cd0-483b-9c08-3f10e7a02e43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Super Street Fighter 2 %28SNES%29">
+      <UniqueIdentifier>{086881c3-f94f-4f32-a9c2-d66b3b8ff43e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Shaq Fu %28SNES%29">
+      <UniqueIdentifier>{4e148aee-15c3-4fac-96a7-4e6398442d48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Ranma 1/2: Hard Battle %28SNES%29">
+      <UniqueIdentifier>{3637f834-52c4-4fbf-93a8-f818875ec489}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Ranma 1/2: Chougi Ranbu Hen %28SNES%29">
+      <UniqueIdentifier>{7c193ad6-86f0-446d-8faf-5abe2c907466}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Primal Rage %28SNES%29">
+      <UniqueIdentifier>{ad3d95c2-262b-499e-aa77-b020e70b2b76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\MSH: War of the Gems %28SNES%29">
+      <UniqueIdentifier>{d80c3add-38ff-46ee-9ac0-dff64814be18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Mortal Kombat 2 %28SNES%29">
+      <UniqueIdentifier>{051029cf-bb7f-4f1b-93f4-d29f56aa9eec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Mortal Kombat 1 %28SNES%29">
+      <UniqueIdentifier>{371b5417-1e3d-4b88-b364-8b69b874cea2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\MMPR: TFE %28SNES%29">
+      <UniqueIdentifier>{90c0e8ff-821b-4e54-a53c-bcaae5916403}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Mega Man X3 %28SNES%29">
+      <UniqueIdentifier>{4b9c1e94-852d-419e-a68e-6f73f414bf78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Mega Man X2 %28SNES%29">
+      <UniqueIdentifier>{d96afcbe-5807-4584-8bd8-3d65cb6c2bc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Mega Man X %28SNES%29">
+      <UniqueIdentifier>{b5bf73f8-84db-4a1c-b488-826c8f24b470}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Killer Instinct %28SNES%29">
+      <UniqueIdentifier>{4c2a078b-795a-47f5-9d20-36f3ad47a2c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Justice League Task Force %28SNES%29">
+      <UniqueIdentifier>{d91ac85f-5204-43c2-849f-b300b60a3bf3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Jojo%27s RPG %28SNES%29">
+      <UniqueIdentifier>{e6d0d154-b499-48b9-a46c-c5dc756c54f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Gundam Endless Duel %28SNES%29">
+      <UniqueIdentifier>{e8835cfd-2974-45fb-8fdc-2a63b9b76d73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Fighters History 3 %28SNES%29">
+      <UniqueIdentifier>{73164b62-b21a-4eb7-b8f2-bd88b32b85fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\GBA\King of Fighters EX2: Howling Blood %28GBA%29">
+      <UniqueIdentifier>{5ba091d1-fa30-4e7a-a01c-42af5dec20fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\GBA\Hajime no Ippo %28GBA%29">
+      <UniqueIdentifier>{e5b3fb60-9ba0-4275-b2a0-b20a4fcf2760}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Fatal Fury Special %28SNES%29">
+      <UniqueIdentifier>{e923f483-9252-4955-9dd2-53b0b2448939}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\DBZ Hyper Dimension %28SNES%29">
+      <UniqueIdentifier>{c66fd94c-52b1-430c-9353-18f95a2d217e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Clay Fighter: TE %28SNES%29">
+      <UniqueIdentifier>{8fce122e-fa29-4397-8fe1-518222d624ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Bishoujo Senshi Sailor Moon S: JR %28SNES%29">
+      <UniqueIdentifier>{55bca72e-2dd2-4bf2-af00-62e26d2721b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Battle Master: Kyuukyoku no Senshitachi %28SNES%29">
+      <UniqueIdentifier>{21188710-e735-4fe0-b115-7febdc5eb14f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\DS">
+      <UniqueIdentifier>{9ca985f9-ca92-4f92-94a4-4fc33f68c892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\DS\Guilty Gear Dust Strikers %28NDS%29">
+      <UniqueIdentifier>{477db182-4f4b-4f1c-988a-5f43884236d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\DS\Dragon Ball Z: Extreme Butoden %283DS%29">
+      <UniqueIdentifier>{b8194938-59ce-48f0-9222-81ed6e663c49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\DS\Bleach DS %28NDS%29">
+      <UniqueIdentifier>{2188a85d-12e7-4b62-a7bd-8ceea29c95e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\GBA\Tekken Advance %28GBA%29">
+      <UniqueIdentifier>{0bb30a4a-ef25-4936-8ae2-07c95e94c901}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\DS\Ultimate Mortal Kombat 3 %28DS%29">
+      <UniqueIdentifier>{bf82d014-a0fe-4e32-9ec5-ad44a0a7419f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\TMNT: Tournament Fighters %28SNES%29">
+      <UniqueIdentifier>{74c4ecd9-a85c-4dc0-ad9f-393507bbf6d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\Ultimate Mortal Kombat 3 %28SNES%29">
+      <UniqueIdentifier>{df923a13-addb-4215-9433-314f536ba837}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\SNES\X-Men Mutant Apocalypse %28SNES%29">
+      <UniqueIdentifier>{8a9495c5-5e7c-4d0b-836f-0496317d6da1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\GBA\Guilty Gear X - Advance Edition %28GBA%29">
+      <UniqueIdentifier>{c35b69d4-f8fb-45fe-99f2-ecb71fe504f2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -988,7 +1000,7 @@
       <Filter>Games\Base</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game_MK2_SNES.cpp">
-      <Filter>Games\Nintendo\Mortal Kombat 2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mortal Kombat 2 %28SNES%29</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game_VampireNightWarriors_A.cpp">
       <Filter>Games\Capcom Games\Vampire Night Warriors_A</Filter>
@@ -1147,7 +1159,7 @@
       <Filter>Image Viewers\PNG</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game_DBZEB_DS.cpp">
-      <Filter>Games\Nintendo\Dragon Ball Z: Extreme Butoden %283DS%29</Filter>
+      <Filter>Games\Nintendo\DS\Dragon Ball Z: Extreme Butoden %283DS%29</Filter>
     </ClCompile>
     <ClCompile Include="PaletteImport.cpp">
       <Filter>Palettes\Palette Import</Filter>
@@ -1494,10 +1506,10 @@
       <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
     </ClInclude>
     <ClInclude Include="Game\Bleach_DS_DEF.h">
-      <Filter>Games\Nintendo\Bleach DS %28NDS%29</Filter>
+      <Filter>Games\Nintendo\DS\Bleach DS %28NDS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\GAME_Bleach_DS.h">
-      <Filter>Games\Nintendo\Bleach DS %28NDS%29</Filter>
+      <Filter>Games\Nintendo\DS\Bleach DS %28NDS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KOF03_A.h">
       <Filter>Games\Neo-Geo\KOF03_A</Filter>
@@ -1506,10 +1518,10 @@
       <Filter>Games\Neo-Geo\KOF03_A</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MMPR_SNES.h">
-      <Filter>Games\Nintendo\MMPR: TFE %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\MMPR: TFE %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\MMPR_SNES_DEF.h">
-      <Filter>Games\Nintendo\MMPR: TFE %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\MMPR: TFE %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KOF01_A.h">
       <Filter>Games\Neo-Geo\KOF01_A</Filter>
@@ -1524,10 +1536,10 @@
       <Filter>Games\Neo-Geo\NeoBomberman_A</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_GUNDAM_SNES.h">
-      <Filter>Games\Nintendo\Gundam Endless Duel %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Gundam Endless Duel %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\GUNDAM_SNES_DEF.h">
-      <Filter>Games\Nintendo\Gundam Endless Duel %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Gundam Endless Duel %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KOF94_A.h">
       <Filter>Games\Neo-Geo\KOF94_A</Filter>
@@ -1536,10 +1548,10 @@
       <Filter>Games\Neo-Geo\KOF94_A</Filter>
     </ClInclude>
     <ClInclude Include="Game\CFTE_SNES_DEF.h">
-      <Filter>Games\Nintendo\Clay Fighter: TE %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Clay Fighter: TE %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_CFTE_SNES.h">
-      <Filter>Games\Nintendo\Clay Fighter: TE %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Clay Fighter: TE %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KOF99_A.h">
       <Filter>Games\Neo-Geo\KOF %2799</Filter>
@@ -1548,10 +1560,10 @@
       <Filter>Games\Neo-Geo\KOF %2799</Filter>
     </ClInclude>
     <ClInclude Include="Game\FatalFuryS_SNES_DEF.h">
-      <Filter>Games\Nintendo\Fatal Fury Special %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Fatal Fury Special %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_FatalFuryS_SNES.h">
-      <Filter>Games\Nintendo\Fatal Fury Special %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Fatal Fury Special %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\AOF3_A_DEF.h">
       <Filter>Games\Neo-Geo\Art of Fighting 3</Filter>
@@ -1674,10 +1686,10 @@
       <Filter>Games\Capcom Games\Super Puzzle Fighter II</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MSHWOTG_SNES.h">
-      <Filter>Games\Nintendo\MSH: War of the Gems %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\MSH: War of the Gems %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\MSHWOTG_SNES_DEF.h">
-      <Filter>Games\Nintendo\MSH: War of the Gems %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\MSH: War of the Gems %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KOTM_A.h">
       <Filter>Games\Neo-Geo\King of the Monsters</Filter>
@@ -1692,28 +1704,28 @@
       <Filter>Games\Sega\Top Fighter 2005</Filter>
     </ClInclude>
     <ClInclude Include="Game\DBZHD_SNES_DEF.h">
-      <Filter>Games\Nintendo\DBZ Hyper Dimension %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\DBZ Hyper Dimension %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_DBZHD_SNES.h">
-      <Filter>Games\Nintendo\DBZ Hyper Dimension %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\DBZ Hyper Dimension %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_XMMA_SNES.h">
-      <Filter>Games\Nintendo\X-Men Mutant Apocalypse %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\X-Men Mutant Apocalypse %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\XMMA_SNES_DEF.h">
-      <Filter>Games\Nintendo\X-Men Mutant Apocalypse %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\X-Men Mutant Apocalypse %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_TMNTTF_SNES.h">
-      <Filter>Games\Nintendo\TMNT: Tournament Fighters %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\TMNT: Tournament Fighters %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\TMNTTF_SNES_DEF.h">
-      <Filter>Games\Nintendo\TMNT: Tournament Fighters %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\TMNT: Tournament Fighters %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MMX2_SNES.h">
-      <Filter>Games\Nintendo\Mega Man X2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mega Man X2 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\MMX2_SNES_DEF.h">
-      <Filter>Games\Nintendo\Mega Man X2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mega Man X2 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_LASTBLADE_A.h">
       <Filter>Games\Neo-Geo\Last Blade</Filter>
@@ -1791,46 +1803,46 @@
       <Filter>Games\Other Platforms\Guilty Gear</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KI_SNES.h">
-      <Filter>Games\Nintendo\Killer Instinct %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Killer Instinct %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\KI_SNES_DEF.h">
-      <Filter>Games\Nintendo\Killer Instinct %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Killer Instinct %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MMX_SNES.h">
-      <Filter>Games\Nintendo\Mega Man X %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mega Man X %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\MMX_SNES_DEF.h">
-      <Filter>Games\Nintendo\Mega Man X %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mega Man X %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MMX3_SNES.h">
-      <Filter>Games\Nintendo\Mega Man X3 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mega Man X3 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\MMX3_SNES_DEF.h">
-      <Filter>Games\Nintendo\Mega Man X3 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mega Man X3 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_RanmaHB_SNES.h">
-      <Filter>Games\Nintendo\Ranma 1/2: Hard Battle %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Ranma 1/2: Hard Battle %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\RanmaHB_SNES_DEF.h">
-      <Filter>Games\Nintendo\Ranma 1/2: Hard Battle %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Ranma 1/2: Hard Battle %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_RanmaCRH_SNES.h">
-      <Filter>Games\Nintendo\Ranma 1/2: Chougi Ranbu Hen %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Ranma 1/2: Chougi Ranbu Hen %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\RanmaCRH_SNES_DEF.h">
-      <Filter>Games\Nintendo\Ranma 1/2: Chougi Ranbu Hen %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Ranma 1/2: Chougi Ranbu Hen %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_SVG_SNES.h">
-      <Filter>Games\Nintendo\Super Variable Geo %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Super Variable Geo %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\SVG_SNES_DEF.h">
-      <Filter>Games\Nintendo\Super Variable Geo %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Super Variable Geo %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\BMKNS_SNES_DEF.h">
-      <Filter>Games\Nintendo\Battle Master: Kyuukyoku no Senshitachi %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Battle Master: Kyuukyoku no Senshitachi %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_BMKNS_SNES.h">
-      <Filter>Games\Nintendo\Battle Master: Kyuukyoku no Senshitachi %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Battle Master: Kyuukyoku no Senshitachi %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="ImgOutDlg.h">
       <Filter>Images\Image Export</Filter>
@@ -1872,10 +1884,10 @@
       <Filter>Games\Base</Filter>
     </ClInclude>
     <ClInclude Include="Game\BSSMSJR_SNES_DEF.h">
-      <Filter>Games\Nintendo\Bishoujo Senshi Sailor Moon S: JR %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Bishoujo Senshi Sailor Moon S: JR %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_BSSMSJR_SNES.h">
-      <Filter>Games\Nintendo\Bishoujo Senshi Sailor Moon S: JR %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Bishoujo Senshi Sailor Moon S: JR %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MagicalDropIII_A.h">
       <Filter>Games\Neo-Geo\Magical Drop III</Filter>
@@ -1908,10 +1920,10 @@
       <Filter>Games\Other Platforms\Million Arthur Arcana Blood %28Steam%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_JojosRPG_SNES.h">
-      <Filter>Games\Nintendo\Jojo%27s RPG %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Jojo%27s RPG %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\JojosRPG_SNES_DEF.h">
-      <Filter>Games\Nintendo\Jojo%27s RPG %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Jojo%27s RPG %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\GGXXR_S_DEF.h">
       <Filter>Games\Other Platforms\Guilty Gear\GGXX #Reload %28Steam/Community port%29</Filter>
@@ -1944,10 +1956,10 @@
       <Filter>Games\Base</Filter>
     </ClInclude>
     <ClInclude Include="Game\DBZEB_DS_DEF.h">
-      <Filter>Games\Nintendo\Dragon Ball Z: Extreme Butoden %283DS%29</Filter>
+      <Filter>Games\Nintendo\DS\Dragon Ball Z: Extreme Butoden %283DS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_DBZEB_DS.h">
-      <Filter>Games\Nintendo\Dragon Ball Z: Extreme Butoden %283DS%29</Filter>
+      <Filter>Games\Nintendo\DS\Dragon Ball Z: Extreme Butoden %283DS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MBTL_A.h">
       <Filter>Games\Other Platforms\Melty Blood Type Lumina %28Steam%29</Filter>
@@ -1962,28 +1974,28 @@
       <Filter>Games\Base</Filter>
     </ClInclude>
     <ClInclude Include="Game\MK2_SNES_DEF.h">
-      <Filter>Games\Nintendo\Mortal Kombat 2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mortal Kombat 2 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MK2_SNES.h">
-      <Filter>Games\Nintendo\Mortal Kombat 2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mortal Kombat 2 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MK1_SNES.h">
-      <Filter>Games\Nintendo\Mortal Kombat 1 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mortal Kombat 1 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\MK1_SNES_DEF.h">
-      <Filter>Games\Nintendo\Mortal Kombat 1 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Mortal Kombat 1 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_SHAQFU_SNES.h">
-      <Filter>Games\Nintendo\Shaq Fu %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Shaq Fu %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\SHAQFU_SNES_DEF.h">
-      <Filter>Games\Nintendo\Shaq Fu %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Shaq Fu %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_UMK3_SNES.h">
-      <Filter>Games\Nintendo\Ultimate Mortal Kombat 3 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Ultimate Mortal Kombat 3 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\UMK3_SNES_DEF.h">
-      <Filter>Games\Nintendo\Ultimate Mortal Kombat 3 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Ultimate Mortal Kombat 3 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_VampireHunter_A.h">
       <Filter>Games\Capcom Games\Vampire Hunter_A</Filter>
@@ -1998,13 +2010,13 @@
       <Filter>Games\Capcom Games\Vampire Night Warriors_A</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_JusticeLeagueTF_SNES.h">
-      <Filter>Games\Nintendo\Justice League Task Force %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Justice League Task Force %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\JusticeLeagueTF_SNES_DEF.h">
-      <Filter>Games\Nintendo\Justice League Task Force %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Justice League Task Force %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_UMK3_DS.h">
-      <Filter>Games\Nintendo\Ultimate Mortal Kombat 3 %28DS%29</Filter>
+      <Filter>Games\Nintendo\DS\Ultimate Mortal Kombat 3 %28DS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\SFA2_Hack_DEF.h">
       <Filter>Games\Capcom Games\SFA2_A</Filter>
@@ -2055,10 +2067,10 @@
       <Filter>Games\Neo-Geo\Galaxy Fight: Universal Warriors</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_GGDS_NDS.h">
-      <Filter>Games\Nintendo\Guilty Gear Dust Strikers %28NDS%29</Filter>
+      <Filter>Games\Nintendo\DS\Guilty Gear Dust Strikers %28NDS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\GGDS_NDS_DEF.h">
-      <Filter>Games\Nintendo\Guilty Gear Dust Strikers %28NDS%29</Filter>
+      <Filter>Games\Nintendo\DS\Guilty Gear Dust Strikers %28NDS%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_MWarr_A_DIR.h">
       <Filter>Games\Other Platforms\Mighty Warriors</Filter>
@@ -2076,10 +2088,10 @@
       <Filter>Games\Base</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_PrimalRage_SNES.h">
-      <Filter>Games\Nintendo\Primal Rage %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Primal Rage %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\PrimalRage_SNES_DEF.h">
-      <Filter>Games\Nintendo\Primal Rage %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Primal Rage %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\AvgrsGS_A_DIR_DEF.h">
       <Filter>Games\Other Platforms\Avengers in Galactic Storm</Filter>
@@ -2214,10 +2226,10 @@
       <Filter>Games\Other Platforms\Street Fighter the Movie %28Arcade%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_HIppo_GBA.h">
-      <Filter>Games\Nintendo\Hajime no Ippo %28GBA%29</Filter>
+      <Filter>Games\Nintendo\GBA\Hajime no Ippo %28GBA%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\HIppo_GBA_DEF.h">
-      <Filter>Games\Nintendo\Hajime no Ippo %28GBA%29</Filter>
+      <Filter>Games\Nintendo\GBA\Hajime no Ippo %28GBA%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_GGXXACP_Wii.h">
       <Filter>Games\Other Platforms\Guilty Gear\GGXX ACP %28Wii%29</Filter>
@@ -2232,10 +2244,10 @@
       <Filter>Games\Neo-Geo\Fight Fever</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_TekkenAdvance_GBA.h">
-      <Filter>Games\Nintendo\Tekken Advance %28GBA%29</Filter>
+      <Filter>Games\Nintendo\GBA\Tekken Advance %28GBA%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\TekkenAdvance_GBA_DEF.h">
-      <Filter>Games\Nintendo\Tekken Advance %28GBA%29</Filter>
+      <Filter>Games\Nintendo\GBA\Tekken Advance %28GBA%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\GameRegistry.h">
       <Filter>Games\Base</Filter>
@@ -2274,10 +2286,10 @@
       <Filter>Games\Other Platforms\Mortal Kombat 1 %28Arcade%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_KOFEX2_GBA.h">
-      <Filter>Games\Nintendo\King of Fighters EX2: Howling Blood %28GBA%29</Filter>
+      <Filter>Games\Nintendo\GBA\King of Fighters EX2: Howling Blood %28GBA%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\KOFEX2_GBA_DEF.h">
-      <Filter>Games\Nintendo\King of Fighters EX2: Howling Blood %28GBA%29</Filter>
+      <Filter>Games\Nintendo\GBA\King of Fighters EX2: Howling Blood %28GBA%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\CFE_P_DEF.h">
       <Filter>Games\Capcom Games\Capcom Fighting Evolution %28PS2%29</Filter>
@@ -2361,10 +2373,10 @@
       <Filter>Main DLG/APP\Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Game\FightersHistory3_SNES_DEF.h">
-      <Filter>Games\Nintendo\Fighters History 3 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Fighters History 3 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_FightersHistory3_SNES.h">
-      <Filter>Games\Nintendo\Fighters History 3 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Fighters History 3 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_VirtuaFighter2_GEN.h">
       <Filter>Games\Sega\Virtua Fighter 2 %28Genesis%29</Filter>
@@ -2439,10 +2451,10 @@
       <Filter>Games\Other Platforms\ReallyReal%27s MBTL Expansion Pack %28Steam%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\Game_SSF2_SNES.h">
-      <Filter>Games\Nintendo\Super Street Fighter 2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Super Street Fighter 2 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\SSF2_SNES_DEF.h">
-      <Filter>Games\Nintendo\Super Street Fighter 2 %28SNES%29</Filter>
+      <Filter>Games\Nintendo\SNES\Super Street Fighter 2 %28SNES%29</Filter>
     </ClInclude>
     <ClInclude Include="Game\BladeStrangers_S_DEF.h">
       <Filter>Games\Other Platforms\Blade Strangers %28Steam%29</Filter>
@@ -2512,6 +2524,12 @@
     </ClInclude>
     <ClInclude Include="Game\MK3_A_DEF.h">
       <Filter>Games\Other Platforms\Mortal Kombat 3 %28Arcade%29</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game_GuiltyGearXAE_GBA.h">
+      <Filter>Games\Nintendo\GBA\Guilty Gear X - Advance Edition %28GBA%29</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\GuiltyGearXAE_GBA_DEF.h">
+      <Filter>Games\Nintendo\GBA\Guilty Gear X - Advance Edition %28GBA%29</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -329,3 +329,8 @@ const std::vector<LPCWSTR> DEF_BUTTONLABEL_SNES_SSFT =
 {
     L"Y", L"X", L"B", L"A", L"L", L"R", L"Start", L"Hold"
 };
+
+const std::vector<LPCWSTR> DEF_BUTTONLABEL_GBA_GGXAE =
+{
+    L"A", L"B", L"Start", L"L", L"R", L"Mirror", L"Edit (Unused)"
+};

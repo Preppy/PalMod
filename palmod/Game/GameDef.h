@@ -330,6 +330,7 @@ enum SupportedGamesList
     FatalFury2_SEGA,
     MK3_A,
     MK3_PS2,
+    GuiltyGearXAE_GBA,
 
     // This needs to be last and is used as a static_assert canary so you remember to update needed areas.
     NUM_GAMES
