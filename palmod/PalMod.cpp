@@ -146,8 +146,6 @@ BOOL CPalModApp::InitInstance()
 
 CPalModApp::~CPalModApp()
 {
-    OutputDebugString(L"Goodbye!\r\n");
-
     safe_delete(CurrGame);
 
     if (m_fPreviewWasCreatedAsPeer)
@@ -159,6 +157,8 @@ CPalModApp::~CPalModApp()
     safe_delete(PalModDlg);
 
     CoUninitialize();
+
+    OutputDebugString(L"\r\nGoodbye!\r\n");
 }
 
 CPalModApp* GetHost()

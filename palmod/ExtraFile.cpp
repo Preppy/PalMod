@@ -363,7 +363,6 @@ void CGameWithExtrasFile::LoadExtraFileForGame(LPCWSTR pszExtraFileName, std::ve
                                     }
                                 }
 
-
                                 if (nCurrEnd == nCurrStart)
                                 {
                                     CString strError;

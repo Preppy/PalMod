@@ -670,12 +670,29 @@ void CFindPalettesInNewROM::ScanForData()
         CFile OutputFile;
         CString strSpecificDeltaInfoIfFound;
 
-        if (nCountPalettesExisting && rgDeltaVotes.size() == 1 && (nCountPalettesMapped == nCountPalettesExisting))
+        if (nCountPalettesExisting)
         {
-            strInfo = SignedHexAsString(rgDeltaVotes.at(0).first);
-            strSpecificDeltaInfoIfFound.Format(L"  Constant delta of %s.", strInfo.GetString());
-            strInfo.Format(L"\r\n%sNote: this unit uses a constant delta of %s.\r\n\r\n", strActiveCommentStyle.c_str(), strInfo.GetString());
-            strOutput += strInfo;
+            if (rgDeltaVotes.size() == 1)
+            {
+                strInfo = SignedHexAsString(rgDeltaVotes.at(0).first);
+
+                if (nCountPalettesMapped == nCountPalettesExisting)
+                {
+                    strSpecificDeltaInfoIfFound.Format(L"  Constant delta of %s.", strInfo.GetString());
+                    strInfo.Format(L"\r\n%sNote: this unit uses a constant delta of %s.\r\n\r\n", strActiveCommentStyle.c_str(), strInfo.GetString());
+                }
+                else // we couldn't find everything
+                {
+                    strSpecificDeltaInfoIfFound.Format(L"  For matches found there was a constant delta of %s.", strInfo.GetString());
+                    strInfo.Format(L"\r\n%sNote: this unit uses a constant delta of %s BUT not all palettes were found.\r\n\r\n", strActiveCommentStyle.c_str(), strInfo.GetString());
+                }
+
+                strOutput += strInfo;
+            }
+            else // there were variable shifts
+            {
+                strSpecificDeltaInfoIfFound = L"  Deltas appear to be inconstant but may be region-based shifts.";
+            }
         }
 
         if (OutputFile.Open(m_strOutputName, CFile::modeCreate | CFile::modeWrite | CFile::typeUnicode))

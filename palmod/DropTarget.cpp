@@ -481,127 +481,126 @@ DROPEFFECT CPalDropTarget::OnDragOver(CWnd*, COleDataObject*, DWORD dwKeyState, 
 
 BOOL CPalDropTarget::OnDrop(CWnd* pWnd, COleDataObject* pDataObject, DROPEFFECT /* dropEffect */, CPoint /* point */)
 {
+    // Any "game loaded" checks belong in OnDragEnter: anything we get here we already believe should contextually work
+
     // This handles palette/preview import via drag/drop: PalModDlg::OnImportPalette is the Tools menu version
     // It also accepts drops of supported/known game files as verified against the gameregistry information
-    if (GetHost()->GetCurrGame())
+    bool fHaveData = false;
+    bool fUsingTempFile = false;
+    bool fIsSupportable = false;
+    std::vector<std::wstring> rgDropPaths;
+    std::wstring strURL;
+    CString strFileName;
+
+    if (_IsDataObjectFromFirefox(pDataObject, fIsSupportable, &strFileName) && fIsSupportable && strFileName.GetLength())
     {
-        bool fHaveData = false;
-        bool fUsingTempFile = false;
-        bool fIsSupportable = false;
-        std::vector<std::wstring> rgDropPaths;
-        std::wstring strURL;
-        CString strFileName;
+        static const CLIPFORMAT s_idContent = static_cast<CLIPFORMAT>(RegisterClipboardFormat(CFSTR_FILECONTENTS));
 
-        if (_IsDataObjectFromFirefox(pDataObject, fIsSupportable, &strFileName) && fIsSupportable && strFileName.GetLength())
+        if (pDataObject->IsDataAvailable(s_idContent))
         {
-            static const CLIPFORMAT s_idContent = static_cast<CLIPFORMAT>(RegisterClipboardFormat(CFSTR_FILECONTENTS));
+            FORMATETC formatContent = { s_idContent, 0, DVASPECT_CONTENT, -1, TYMED_ISTREAM | TYMED_HGLOBAL | TYMED_ISTORAGE };
+            STGMEDIUM storageContent = {};
 
-            if (pDataObject->IsDataAvailable(s_idContent))
+            if (pDataObject->GetData(s_idContent, &storageContent, &formatContent))
             {
-                FORMATETC formatContent = { s_idContent, 0, DVASPECT_CONTENT, -1, TYMED_ISTREAM | TYMED_HGLOBAL | TYMED_ISTORAGE };
-                STGMEDIUM storageContent = {};
-
-                if (pDataObject->GetData(s_idContent, &storageContent, &formatContent))
+                if (storageContent.tymed & TYMED_ISTREAM)
                 {
-                    if (storageContent.tymed & TYMED_ISTREAM)
+                    COleStreamFile streamFile(storageContent.pstm);
+                    const UINT nFileSize = static_cast<UINT>(streamFile.GetLength());
+
+                    CFile fileTemp;
+                    if (fileTemp.Open(strFileName, CFile::modeCreate | CFile::modeWrite | CFile::typeBinary))
                     {
-                        COleStreamFile streamFile(storageContent.pstm);
-                        const UINT nFileSize = static_cast<UINT>(streamFile.GetLength());
+                        BYTE* pRawData = new BYTE[nFileSize];
 
-                        CFile fileTemp;
-                        if (fileTemp.Open(strFileName, CFile::modeCreate | CFile::modeWrite | CFile::typeBinary))
+                        if (pRawData)
                         {
-                            BYTE* pRawData = new BYTE[nFileSize];
+                            streamFile.Read(pRawData, nFileSize);
+                            fileTemp.Write(pRawData, nFileSize);
 
-                            if (pRawData)
-                            {
-                                streamFile.Read(pRawData, nFileSize);
-                                fileTemp.Write(pRawData, nFileSize);
+                            fHaveData = true;
+                            fUsingTempFile = true;
+                            rgDropPaths.push_back(strFileName.GetString());
 
-                                fHaveData = true;
-                                fUsingTempFile = true;
-                                rgDropPaths.push_back(strFileName.GetString());
-
-                                safe_delete_array(pRawData);
-                            }
-
-                            fileTemp.Close();
+                            safe_delete_array(pRawData);
                         }
 
-                        ReleaseStgMedium(&storageContent);
+                        fileTemp.Close();
                     }
+
+                    ReleaseStgMedium(&storageContent);
                 }
             }
         }
+    }
 
-        if (!fHaveData)
+    if (!fHaveData)
+    {
+        if (pDataObject->IsDataAvailable(CF_HDROP))
         {
-            if (pDataObject->IsDataAvailable(CF_HDROP))
+            // Get the HDROP data from the data object.
+            const HGLOBAL hg = pDataObject->GetGlobalData(CF_HDROP);
+
+            if (hg)
             {
-                // Get the HDROP data from the data object.
-                const HGLOBAL hg = pDataObject->GetGlobalData(CF_HDROP);
+                const HDROP hDrop = static_cast<HDROP>(GlobalLock(hg));
 
-                if (hg)
+                if (hDrop)
                 {
-                    const HDROP hDrop = static_cast<HDROP>(GlobalLock(hg));
+                    const UINT nFilesAvailable = DragQueryFile(hDrop, 0xFFFFFFFF, nullptr, 0);
+                    wchar_t szPath[MAX_PATH] = {};
 
-                    if (hDrop)
+                    for (UINT iIndex = 0; iIndex < nFilesAvailable; iIndex++)
                     {
-                        const UINT nFilesAvailable = DragQueryFile(hDrop, 0xFFFFFFFF, nullptr, 0);
-                        wchar_t szPath[MAX_PATH] = {};
-
-                        for (UINT iIndex = 0; iIndex < nFilesAvailable; iIndex++)
+                        if (DragQueryFile(hDrop, iIndex, szPath, ARRAYSIZE(szPath)))
                         {
-                            if (DragQueryFile(hDrop, iIndex, szPath, ARRAYSIZE(szPath)))
-                            {
-                                rgDropPaths.push_back(szPath);
-                            }
-                            else
-                            {
-                                rgDropPaths.clear();
-                                break;
-                            }
+                            rgDropPaths.push_back(szPath);
                         }
-
-                        // we just need the filename right now: test later
-                        fHaveData = rgDropPaths.size();
+                        else
+                        {
+                            rgDropPaths.clear();
+                            break;
+                        }
                     }
 
-                    GlobalUnlock(hg);
+                    // we just need the filename right now: test later
+                    fHaveData = rgDropPaths.size();
                 }
-            }
-            else // we validate supported URLs on Enter
-            {
-                if (pDataObject->IsDataAvailable(CF_UNICODETEXT))
-                {
-                    const HGLOBAL hg = pDataObject->GetGlobalData(CF_UNICODETEXT);
-                    CMemFile sf(static_cast<BYTE*>(::GlobalLock(hg)), static_cast<UINT>(::GlobalSize(hg)));
 
-                    CString buffer;
-                    LPWSTR str = buffer.GetBufferSetLength(static_cast<int>(::GlobalSize(hg)));
-                    sf.Read(str, static_cast<UINT>(::GlobalSize(hg)));
-                    ::GlobalUnlock(hg);
-
-                    strURL = CullWEBPRequestFromURLIfPresent(buffer.GetString());
-
-                    fHaveData = true;
-                }
+                GlobalUnlock(hg);
             }
         }
-
-        if (fHaveData)
+        else // we validate supported URLs on Enter
         {
-            CPalModDlg::PalModDropInformation dropInfo;
+            if (pDataObject->IsDataAvailable(CF_UNICODETEXT))
+            {
+                const HGLOBAL hg = pDataObject->GetGlobalData(CF_UNICODETEXT);
+                CMemFile sf(static_cast<BYTE*>(::GlobalLock(hg)), static_cast<UINT>(::GlobalSize(hg)));
 
-            dropInfo.rgFilePaths = rgDropPaths;
-            dropInfo.strURL = strURL;
-            dropInfo.fTargetingPreviewWindow = (pWnd->GetSafeHwnd() == GetHost()->GetPreviewDlg()->GetSafeHwnd());
-            dropInfo.fShiftWasDown = m_dwLastKeyState & MK_SHIFT;
-            dropInfo.fUsingTempFile = fUsingTempFile;
+                CString buffer;
+                LPWSTR str = buffer.GetBufferSetLength(static_cast<int>(::GlobalSize(hg)));
+                sf.Read(str, static_cast<UINT>(::GlobalSize(hg)));
+                ::GlobalUnlock(hg);
 
-            GetHost()->GetPalModDlg()->SetDropInformation(dropInfo);
-            GetHost()->GetPalModDlg()->SetStatusText(L"(Processing drop...)");
+                strURL = CullWEBPRequestFromURLIfPresent(buffer.GetString());
+
+                fHaveData = true;
+            }
         }
+    }
+
+    if (fHaveData)
+    {
+        CPalModDlg::PalModDropInformation dropInfo;
+
+        dropInfo.rgFilePaths = rgDropPaths;
+        dropInfo.strURL = strURL;
+        dropInfo.fTargetingPreviewWindow = (pWnd->GetSafeHwnd() == GetHost()->GetPreviewDlg()->GetSafeHwnd());
+        dropInfo.fShiftWasDown = m_dwLastKeyState & MK_SHIFT;
+        dropInfo.fUsingTempFile = fUsingTempFile;
+
+        GetHost()->GetPalModDlg()->SetDropInformation(dropInfo);
+        GetHost()->GetPalModDlg()->SetStatusText(L"(Processing drop...)");
     }
 
     return TRUE;
