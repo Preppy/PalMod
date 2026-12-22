@@ -1044,7 +1044,7 @@ namespace KnownGameInfo
         {
             GuiltyGearXAE_GBA,
             L"Guilty Gear X - Advance Edition (GBA)",
-            { GuiltyGearXAE_GBA,      L"Guilty Gear X - Advance Edition", L"Guilty Gear X - Advance Edition (GBA)|Guilty Gear X - Advance Edition (USA).gba;Guilty Gear X - Advance Edition (Europe).gba|", GamePlatform::Nintendo, GameSeries::Nintendo_GBA },
+            { GuiltyGearXAE_GBA,      L"Guilty Gear X - Advance Edition (USA)", L"Guilty Gear X - Advance Edition (GBA)|Guilty Gear X - Advance Edition (USA).gba;Guilty Gear X - Advance Edition (Europe).gba|", GamePlatform::Nintendo, GameSeries::Nintendo_GBA },
             Make_GuiltyGearXAE_GBA,
             CGame_GuiltyGearXAE_GBA::GetRule,
         },

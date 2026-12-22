@@ -2426,6 +2426,25 @@ enum SupportedGGXX_PaletteListIndex : uint16_t
     indexGGMLSprites_Bonus,                 // 0x41
 
     indexGGDSSprites_Gig,                   // 0x42, GGDS boss
+
+    indexGGXAEGBASprites_Anji,              // 0x43
+    indexGGXAEGBASprites_Axl,               // 0x44
+    indexGGXAEGBASprites_Baiken,            // 0x45
+    indexGGXAEGBASprites_Chipp,             // 0x46
+    indexGGXAEGBASprites_Dizzy,             // 0x47
+    indexGGXAEGBASprites_Faust,             // 0x48
+    indexGGXAEGBASprites_Jam,               // 0x49
+    indexGGXAEGBASprites_Johnny,            // 0x4a
+    indexGGXAEGBASprites_Ky,                // 0x4b
+    indexGGXAEGBASprites_May,               // 0x4c
+    indexGGXAEGBASprites_Millia,            // 0x4d
+    indexGGXAEGBASprites_Potemkin,          // 0x4e
+    indexGGXAEGBASprites_Sol,               // 0x4f
+    indexGGXAEGBASprites_Testament,         // 0x50
+    indexGGXAEGBASprites_Venom,             // 0x51
+    indexGGXAEGBASprites_Zato,              // 0x52
+    indexGGXAEGBASprites_Stages,            // 0x53
+    indexGGXAEGBASprites_Bonus,             // 0x54
 };
 
 enum SupportedFrenchBread_PaletteListIndex : uint16_t

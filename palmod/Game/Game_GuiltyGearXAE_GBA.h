@@ -27,7 +27,7 @@ private:
     {
         L"Guilty Gear X - Advance Edition (GBA)",
         GuiltyGearXAE_GBA,
-        IMGDAT_SECTION_OTHER,
+        IMGDAT_SECTION_GUILTYGEAR,
         GuiltyGearXAE_GBA_IMGIDS_USED,
         { NO_SPECIAL_OPTIONS, PALWriteOutputOptions::WRITE_MAX },
         eImageOutputSpriteDisplay::DISPLAY_SPRITES_LEFTTORIGHT,
@@ -39,7 +39,7 @@ private:
         GuiltyGearXAE_GBA_UNITS,
         ARRAYSIZE(GuiltyGearXAE_GBA_UNITS),
         L"GGXAE-GBAe.txt",      // Extra filename
-        408,                    // Count of palettes listed in the header
+        411,                    // Count of palettes listed in the header
         0x3ef90,                // Lowest known location used for palettes
     };
 
