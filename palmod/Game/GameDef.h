@@ -331,6 +331,8 @@ enum SupportedGamesList
     MK3_A,
     MK3_PS2,
     GuiltyGearXAE_GBA,
+    MKDA_GBA,
+    MKTE_GBA,
 
     // This needs to be last and is used as a static_assert canary so you remember to update needed areas.
     NUM_GAMES
@@ -532,6 +534,8 @@ const stPairedPaletteInfo pairPrevious25 = { -25 };
 const stPairedPaletteInfo pairPrevious35 = { -35 };
 
 const stPairedPaletteInfo pairNextFlipped =  { 1, PalettePairOptions::FlipDisplay };
+const stPairedPaletteInfo pairNextFlipped2 =  { 2, PalettePairOptions::FlipDisplay };
+const stPairedPaletteInfo pairNextFlipped3 =  { 3, PalettePairOptions::FlipDisplay };
 const stPairedPaletteInfo pairNextFlipped4 = { 4, PalettePairOptions::FlipDisplay };
 const stPairedPaletteInfo pairNextFlipped35 = { 35, PalettePairOptions::FlipDisplay };
 

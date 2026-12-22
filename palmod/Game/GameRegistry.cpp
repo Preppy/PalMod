@@ -103,6 +103,8 @@
 #include "Game_MK2_SEGA.h"
 #include "Game_MK2_SNES.h"
 #include "Game_MK3_SEGA.h"
+#include "Game_MKDA_GBA.h"
+#include "Game_MKTE_GBA.h"
 #include "Game_MMPR_SNES.h"
 #include "Game_MMX_SNES.h"
 #include "Game_MMX2_SNES.h"
@@ -209,7 +211,7 @@
 bool GameFlagIsForImageViewer(SupportedGamesList nGameFlag) { return (nGameFlag == ImageViewer_PNG) || (nGameFlag == ImageViewer_RAW); };
 
 // When you add or change the data here, please also update the Read Me with that data.
-static_assert(NUM_GAMES == 307, "Increment after deciding whether to add the new game to the Read Me.");
+static_assert(NUM_GAMES == 309, "Increment after deciding whether to add the new game to the Read Me.");
 
 namespace KnownGameInfo
 {
@@ -351,6 +353,8 @@ namespace KnownGameInfo
     CGameClass* Make_MK2_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MK2_SNES(nConfirmedROMSize); }
     CGameClass* Make_MK2_SEGA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MK2_SEGA(nConfirmedROMSize); }
     CGameClass* Make_MK3_SEGA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MK3_SEGA(nConfirmedROMSize); }
+    CGameClass* Make_MKDA_GBA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MKDA_GBA(nConfirmedROMSize); }
+    CGameClass* Make_MKTE_GBA(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MKTE_GBA(nConfirmedROMSize); }
     CGameClass* Make_MMPR_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MMPR_SNES(nConfirmedROMSize); }
     CGameClass* Make_MMX2_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MMX2_SNES(nConfirmedROMSize); }
     CGameClass* Make_MMX3_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_MMX3_SNES(nConfirmedROMSize); }
@@ -1630,6 +1634,20 @@ namespace KnownGameInfo
             CGame_MK1_SEGA::GetRule,
         },
         {
+            MKDA_GBA,
+            L"Mortal Kombat: Deadly Alliance (GBA)",
+            { MKDA_GBA,         L"Mortal Kombat: Deadly Alliance (USA)", L"Mortal Kombat: Deadly Alliance (USA GBA)|Mortal Kombat - Deadly Alliance (USA) (En,Fr,De,Es,It).gba|", GamePlatform::Nintendo, GameSeries::Nintendo_GBA },
+            Make_MKDA_GBA,
+            CGame_MKDA_GBA::GetRule,
+        },
+        {
+            MKTE_GBA,
+            L"Mortal Kombat: Tournament Edition (GBA)",
+            { MKTE_GBA,         L"Mortal Kombat: Tournament Edition (USA)", L"Mortal Kombat: Tournament Edition (USA GBA)|Mortal Kombat - Tournament Edition (U*.gba|", GamePlatform::Nintendo, GameSeries::Nintendo_GBA },
+            Make_MKTE_GBA,
+            CGame_MKTE_GBA::GetRule,
+        },
+        {
             MK1_SNES,
             L"Mortal Kombat (SNES)",
             { MK1_SNES,         L"Mortal Kombat", L"Mortal Kombat (SNES)|Mortal Kombat (USA).sfc|", GamePlatform::Nintendo, GameSeries::Nintendo_SNES },
@@ -2865,7 +2883,7 @@ namespace KnownGameInfo
         },
     };
 
-    static_assert(NUM_GAMES == 307, "New GameID defined: please update GameRegistry with the associated data.");
+    static_assert(NUM_GAMES == 309, "New GameID defined: please update GameRegistry with the associated data.");
 
     std::vector<CoreGameData> GameRegistry;
 

@@ -199,12 +199,12 @@ const sGame_PaletteDataset GuiltyGearXAE_GBA_ZatoONE_L[] =
 
 const sGame_PaletteDataset GuiltyGearXAE_GBA_ZatoONE_R[] =
 {
-    { L"Zato-ONE R", 0x29d06c, 0x29d08c, indexGGXAEGBASprites_Zato, 0x00 },
+    { L"Zato-ONE R", 0x29d08c, 0x29d0ac, indexGGXAEGBASprites_Zato, 0x00 },
 };
 
 const sGame_PaletteDataset GuiltyGearXAE_GBA_ZatoONE_Mirror[] =
 {
-    { L"Zato-ONE Mirror", 0x29d08c, 0x29d0ac, indexGGXAEGBASprites_Zato, 0x00 },
+    { L"Zato-ONE Mirror", 0x29d0cc, 0x29d0ec, indexGGXAEGBASprites_Zato, 0x00 },
 };
 
 const sGame_PaletteDataset GuiltyGearXAE_GBA_ZatoONE_Gold[] =
@@ -849,7 +849,7 @@ const sGame_PaletteDataset GuiltyGearXAE_GBA_MiscEffects_CharacterPalettes[] =
 
 const sGame_PaletteDataset GuiltyGearXAE_GBA_HUDandText_Bars[] =
 {
-    { L"Health/Meters and Win Icon",    0x48fb4, 0x48fd4, indexGGXAEGBASprites_Bonus, 0x2d, &pairNext4Palettes },
+    { L"Health/Meters and Win Icon",    0x48fb4, 0x48fd4, indexGGXAEGBASprites_Bonus, 0x2d, &pairNext3Palettes },
     { L"Health Meter (Damaged)",        0x48fd4, 0x48ff4, indexGGXAEGBASprites_Bonus, 0x2c },
     { L"Beat Count",                    0x48794, 0x487b4, indexGGXAEGBASprites_Bonus, 0x2b },
     { L"Timer and Normal Text",         0x672f8, 0x67318, indexGGXAEGBASprites_Bonus, 0x2f },
@@ -960,9 +960,9 @@ const sGame_PaletteDataset GuiltyGearXAE_GBA_CharacterSelect_SelectCursors[] =
 
 const sGame_PaletteDataset GuiltyGearXAE_GBA_CharacterSelect_PlaystyleSelect[] =
 {
-    { L"Normal Mode",       0xf5b50, 0xf5b70, indexGGXAEGBASprites_Bonus, 0x23, &pairNext3 },
-    { L"Extra Mode",        0xf5b70, 0xf5b90, indexGGXAEGBASprites_Bonus, 0x21, &pairNext2 },
-    { L"G.G. Mode",         0xf5b90, 0xf5bb0, indexGGXAEGBASprites_Bonus, 0x22, &pairNext },
+    { L"Normal Mode",       0xf5b50, 0xf5b70, indexGGXAEGBASprites_Bonus, 0x23, &pairNextFlipped3 },
+    { L"Extra Mode",        0xf5b70, 0xf5b90, indexGGXAEGBASprites_Bonus, 0x21, &pairNextFlipped2 },
+    { L"G.G. Mode",         0xf5b90, 0xf5bb0, indexGGXAEGBASprites_Bonus, 0x22, &pairNextFlipped },
     { L"Unselected Modes",  0xf5bd0, 0xf5bf0, indexGGXAEGBASprites_Bonus, 0x24 },
     { L"Selected Modes",    0xf5bf0, 0xf5c10, indexGGXAEGBASprites_Bonus, 0x24 },
 };

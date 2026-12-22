@@ -709,6 +709,12 @@
     <Filter Include="Games\Nintendo\GBA\Guilty Gear X - Advance Edition %28GBA%29">
       <UniqueIdentifier>{c35b69d4-f8fb-45fe-99f2-ecb71fe504f2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Games\Nintendo\GBA\Mortal Kombat: Deadly Alliance %28GBA%29">
+      <UniqueIdentifier>{ee42a20d-4de8-43a8-a882-0d0c6bfbaa8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Games\Nintendo\GBA\Mortal Kombat: Tournament Edition">
+      <UniqueIdentifier>{035742e1-3604-4de2-b0bf-25229b859200}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Game\Game_MVC2_D.cpp">
@@ -2530,6 +2536,18 @@
     </ClInclude>
     <ClInclude Include="Game\GuiltyGearXAE_GBA_DEF.h">
       <Filter>Games\Nintendo\GBA\Guilty Gear X - Advance Edition %28GBA%29</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game_MKTE_GBA.h">
+      <Filter>Games\Nintendo\GBA\Mortal Kombat: Tournament Edition</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\MKTE_GBA_DEF.h">
+      <Filter>Games\Nintendo\GBA\Mortal Kombat: Tournament Edition</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game_MKDA_GBA.h">
+      <Filter>Games\Nintendo\GBA\Mortal Kombat: Deadly Alliance %28GBA%29</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\MKDA_GBA_DEF.h">
+      <Filter>Games\Nintendo\GBA\Mortal Kombat: Deadly Alliance %28GBA%29</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
