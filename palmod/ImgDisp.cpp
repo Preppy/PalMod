@@ -363,13 +363,6 @@ void CImgDisp::AddImageNode(int nIndex, int uImgW, int uImgH, uint8_t* pImgData,
 #endif
         }
 
-        if ((nMaxWidth != uImgW) || (nMaxHeight != uImgH))
-        {
-            CString strInfo;
-            strInfo.Format(L"ERROR: Paired preview size mismatch!  Image 0 is %u x %u, but there is a larger %u x %u image in the stack!\r\n", uImgW, uImgH, nMaxWidth, nMaxHeight);
-            OutputDebugString(strInfo.GetString());
-        }
-
         if (nXOffs < m_rImgRct.left)
         {
             m_rImgRct.left = nXOffs;
@@ -393,6 +386,14 @@ void CImgDisp::AddImageNode(int nIndex, int uImgW, int uImgH, uint8_t* pImgData,
     strMsg.Format(L"\tCImgDisp::AddImageNode: add %i: set display offset to %i x %i\r\n", nIndex, m_ptOffs[nIndex].x, m_ptOffs[nIndex].y);
     OutputDebugString(strMsg.GetString());
 #endif
+
+    if ((nMaxWidth != m_rImgRct.Width()) || (nMaxHeight != m_rImgRct.Height()))
+    {
+        CString strInfo;
+
+        strInfo.Format(L"ERROR: Paired preview size mismatch!  Image %u is %u x %u, but there is a larger %u x %u image in the stack!\r\n", nIndex, uImgW, uImgH, nMaxWidth, nMaxHeight);
+        OutputDebugString(strInfo.GetString());
+    }
 
     //Add image amount
     m_nImgAmt++;
