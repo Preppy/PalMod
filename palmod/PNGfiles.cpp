@@ -468,7 +468,25 @@ bool LoadTextureFromPNG(LPCWSTR pszTextureLocation, sTextureData& textureData, P
             state.decoder.color_convert = 0;
         }
 
-        if (lodepng_decode(&loadedAsPNG, &width, &height, &state, loadedAsFile, nSize) == 0)
+        bool fDecoded = (lodepng_decode(&loadedAsPNG, &width, &height, &state, loadedAsFile, nSize) == 0);
+
+        if (fDecoded)
+        {
+            if (((state.info_png.color.colortype == LodePNGColorType::LCT_RGB) ||
+                (state.info_png.color.colortype == LodePNGColorType::LCT_RGBA)) &&
+                (state.info_png.color.colortype != 0x08))
+            {
+                free(loadedAsPNG);
+
+                state.decoder.color_convert = 1;
+                state.info_raw.colortype = LodePNGColorType::LCT_RGBA;
+                state.info_raw.bitdepth = 0x08;
+
+                fDecoded = (lodepng_decode(&loadedAsPNG, &width, &height, &state, loadedAsFile, nSize) == 0);
+            }
+        }
+
+        if (fDecoded)
         {
             // Confusion: why isn't lodepng doing this?
             // Simple test to show the problem here: convert from Indexed to RGB: state.info_png is Indexed @_@ 
@@ -516,27 +534,33 @@ bool LoadTextureFromPNG(LPCWSTR pszTextureLocation, sTextureData& textureData, P
                 }
                 case LodePNGColorType::LCT_RGB:
                 {
-                    // 3 bytes per pixel: convert to RGBA for our usage
-                    for (size_t iPixel = 0; iPixel < nPNGByteCount;)
+                    if (state.info_raw.bitdepth == 0x08)
                     {
-                        textureData.rgbaPixels.push_back(static_cast<uint8_t>(loadedAsPNG[iPixel++]));
-                        textureData.rgbaPixels.push_back(static_cast<uint8_t>(loadedAsPNG[iPixel++]));
-                        textureData.rgbaPixels.push_back(static_cast<uint8_t>(loadedAsPNG[iPixel++]));
-                        textureData.rgbaPixels.push_back(0xff); // stub alpha
-                    }
+                        // 3 bytes per pixel: convert to RGBA for our usage
+                        for (size_t iPixel = 0; iPixel < nPNGByteCount;)
+                        {
+                            textureData.rgbaPixels.push_back(static_cast<uint8_t>(loadedAsPNG[iPixel++]));
+                            textureData.rgbaPixels.push_back(static_cast<uint8_t>(loadedAsPNG[iPixel++]));
+                            textureData.rgbaPixels.push_back(static_cast<uint8_t>(loadedAsPNG[iPixel++]));
+                            textureData.rgbaPixels.push_back(0xff); // stub alpha
+                        }
 
-                    textureData.dimensions = dimensions;
-                    textureData.dataType = TextureDataType::RGBA;
-                    fSuccess = true;
+                        textureData.dimensions = dimensions;
+                        textureData.dataType = TextureDataType::RGBA;
+                        fSuccess = true;
+                    }
                     break;
                 }
                 case LodePNGColorType::LCT_RGBA:
                 {
-                    // 4 bytes per pixel
-                    textureData.rgbaPixels.assign(reinterpret_cast<uint8_t*>(loadedAsPNG), reinterpret_cast<uint8_t*>(loadedAsPNG + nPNGByteCount));
-                    textureData.dimensions = dimensions;
-                    textureData.dataType = TextureDataType::RGBA;
-                    fSuccess = true;
+                    if (state.info_raw.bitdepth == 0x08)
+                    {
+                        // 4 bytes per pixel
+                        textureData.rgbaPixels.assign(reinterpret_cast<uint8_t*>(loadedAsPNG), reinterpret_cast<uint8_t*>(loadedAsPNG + nPNGByteCount));
+                        textureData.dimensions = dimensions;
+                        textureData.dataType = TextureDataType::RGBA;
+                        fSuccess = true;
+                    }
                     break;
                 }
              }

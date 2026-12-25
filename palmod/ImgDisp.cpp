@@ -885,7 +885,7 @@ void CImgDisp::_TrimLoadedCustomImages(bool fIsFullStackReplacement)
 
                 if (nLastLine && nRightMost)
                 {
-                    strInfo.Format(L"CImgDisp::_TrimLoaded: Trimming Analysis: Layer %u used space is %u to %u and %u to %u (%u x %u).\r\n", iCurrentPreview, nLeftMost, nRightMost, nFirstLine, nLastLine, 1 + nRightMost - nLeftMost, 1 + nLastLine - nFirstLine);
+                    strInfo.Format(L"CImgDisp::_TrimLoaded: Trimming Analysis: Layer %u used space is %u to %u and %u to %u (%i x %i).\r\n", iCurrentPreview, nLeftMost, nRightMost, nFirstLine, nLastLine, 1 + nRightMost - nLeftMost, 1 + nLastLine - nFirstLine);
                 }
                 else
                 {
@@ -901,7 +901,7 @@ void CImgDisp::_TrimLoadedCustomImages(bool fIsFullStackReplacement)
                 nFirstLine = min(nFirstLine, nStackFirstLine);
                 nLastLine = max(nLastLine, nStackLastLine);
 
-                strInfo.Format(L"\tWith normalization layer %u will be %u to %u and %u to %u (%u x %u).\r\n", iCurrentPreview, nLeftMost, nRightMost, nFirstLine, nLastLine, 1 + nRightMost - nLeftMost, 1 + nLastLine - nFirstLine);
+                strInfo.Format(L"\tWith normalization layer %u will be %u to %u and %u to %u (%i x %i).\r\n", iCurrentPreview, nLeftMost, nRightMost, nFirstLine, nLastLine, 1 + nRightMost - nLeftMost, 1 + nLastLine - nFirstLine);
                 OutputDebugString(strInfo.GetString());
             }
 

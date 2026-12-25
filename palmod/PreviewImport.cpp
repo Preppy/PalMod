@@ -670,12 +670,17 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
         rgLayerSlices = m_rgTextureLoadedFromFile.GetSlicesFromRGBA(m_currTransparencyWriteMode, fUseDifferingCPS3LogicFirst ? rgrgAltCPS3Palettes : rgrgPaletteSetToUse, m_rgbaMathQuirkInUse);
 
         bool fFoundAnyTextureData = false;
+        CString strMsg;
 
         for (size_t iLayer = 0; iLayer < rgLayerSlices.size(); iLayer++)
         {
             fFoundAnyTextureData = fFoundAnyTextureData || rgLayerSlices[iLayer].textureHasColorData;
-        }
 
+            strMsg.Format(L"CPreviewImportManager::_GetSlicesFromLoadedTexture: layer %zu: color match(es) %sfound.\n", iLayer, rgLayerSlices[iLayer].textureHasColorData ? L"" : L"not ");
+
+            OutputDebugString(strMsg.GetString());
+        }
+        
         if (!fFoundAnyTextureData)
         {
             bool fHaveFurtherOptions = fMayBeCPSSource || fGameIsCPS3;
@@ -691,20 +696,24 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                     {
                         if (currColMode == ColMode::COLMODE_RGB666_NEOGEO_CLUT)
                         {
-                            GetHost()->GetPalModDlg()->SetStatusText(L"No palette matches, trying quirked WinKawaks NeoGeo math...");
+                            strMsg = L"No palette matches, trying quirked WinKawaks NeoGeo math...";
                             m_rgbaMathQuirkInUse = RGBAImportMathQuirk::Quirked_WinKawaks_NeoGeo;
                         }
                         else
                         {
-                            GetHost()->GetPalModDlg()->SetStatusText(L"No palette matches, trying quirked WinKawaks CPS math...");
+                            strMsg = L"No palette matches, trying quirked WinKawaks CPS math...";
                             m_rgbaMathQuirkInUse = RGBAImportMathQuirk::Quirked_WinKawaks_CPS;
                         }
                     }
                     else if (fMightBeKawaksScreenshot)
                     {
-                        GetHost()->GetPalModDlg()->SetStatusText(L"No palette matches, trying normal math...");
+                        strMsg = L"No palette matches, trying normal math...";
                         m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
                     }
+
+                    GetHost()->GetPalModDlg()->SetStatusText(strMsg.GetString());
+                    strMsg += L"\r\n";
+                    OutputDebugString(strMsg.GetString());
 
                     rgLayerSlices = m_rgTextureLoadedFromFile.GetSlicesFromRGBA(m_currTransparencyWriteMode, rgrgPaletteSetToUse, m_rgbaMathQuirkInUse);
                 }
@@ -712,14 +721,18 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                 {
                     if (!fUseDifferingCPS3LogicFirst)
                     {
-                        GetHost()->GetPalModDlg()->SetStatusText(L"No palette matches, trying quirked FBNeo math...");
+                        strMsg = L"No palette matches, trying quirked FBNeo math...";
                         m_rgbaMathQuirkInUse = RGBAImportMathQuirk::Quirked_FBNeo_CPS3;
                     }
                     else
                     {
-                        GetHost()->GetPalModDlg()->SetStatusText(L"No palette matches, trying normal math...");
+                        strMsg = L"No palette matches, trying normal math...";
                         m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
                     }
+
+                    GetHost()->GetPalModDlg()->SetStatusText(strMsg.GetString());
+                    strMsg = L"\t" + strMsg + L"\r\n";
+                    OutputDebugString(strMsg.GetString());
 
                     rgLayerSlices = m_rgTextureLoadedFromFile.GetSlicesFromRGBA(m_currTransparencyWriteMode, !fUseDifferingCPS3LogicFirst ? rgrgAltCPS3Palettes : rgrgPaletteSetToUse, m_rgbaMathQuirkInUse);
                 }
