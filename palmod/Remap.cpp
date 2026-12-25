@@ -28,19 +28,29 @@ CString SanitizeFileName(const CString& strString)
 {
     CString strFixed;
 
-    for (int iPos = 0; iPos < strString.GetLength(); iPos++)
+    const int nLastSlash = max(strString.ReverseFind(L'\\'), strString.ReverseFind(L'/'));
+
+    int iStartPos = 0;
+
+    if (nLastSlash != -1)
     {
-        if (!iswalnum(strString[iPos]) &&
-            (strString[iPos] != L'-') &&
-            (strString[iPos] != L' ') &&
-            (strString[iPos] != L'_') &&
-            (strString[iPos] != L'.'))
+        iStartPos = nLastSlash + 1;
+        strFixed = strString.Left(iStartPos);
+    }
+
+    for (; iStartPos < strString.GetLength(); iStartPos++)
+    {
+        if (!iswalnum(strString[iStartPos]) &&
+            (strString[iStartPos] != L'-') &&
+            (strString[iStartPos] != L' ') &&
+            (strString[iStartPos] != L'_') &&
+            (strString[iStartPos] != L'.'))
         {
             strFixed += L'_';
         }
         else
         {
-            strFixed += strString[iPos];
+            strFixed += strString[iStartPos];
         }
     }
 
