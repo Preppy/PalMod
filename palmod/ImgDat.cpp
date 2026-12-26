@@ -342,9 +342,9 @@ void CImgDat::SanityCheckImgDat(ULONGLONG nFileSize, uint32_t nCurrentDatestamp,
         // not super critical for daily updates, but still useful
         const uint16_t nExpectedYear = 2026;
         const uint8_t nExpectedMonth = 12;
-        const uint8_t nExpectedDay = 21;
+        const uint8_t nExpectedDay = 26;
         //const uint8_t nExpectedRevision = 0;
-        const ULONGLONG nExpectedFileSize = 203339472;
+        const ULONGLONG nExpectedFileSize = 203344534;
 
         const uint32_t nExpectedDatestamp = (nExpectedYear << 16) | (nExpectedMonth << 8) | (nExpectedDay);
 
