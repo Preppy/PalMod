@@ -367,6 +367,19 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
                 }
             }
         }
+
+        CString strMsg;
+
+        for (size_t iPalette = 0; iPalette < rgrgPaletteSet.size(); iPalette++)
+        {
+            strMsg.Format(L"\tLayer %zu: color matches %sfound.\r\n", iPalette, rgSlicedData[iPalette].textureHasColorData ? L"" : L"NOT ");
+
+            OutputDebugString(strMsg.GetString());
+        }
+    }
+    else
+    {
+        OutputDebugString(L"sTextureData::GetSlicesFromRGBA: Source is not RGBA: skipping.\r\n");
     }
 
     return rgSlicedData;

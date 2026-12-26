@@ -1005,10 +1005,6 @@ void CJunk::UpdateSelAmt(bool fTellSelectedColor /* = true*/)
             CString strMessage;
 
             uint32_t clrSelected = GetColorAtIndex(static_cast<uint8_t>(m_iCurrentIndexIfSingleSelection));
-            // RGBA storage to "RGB" string
-            clrSelected = ((0xff0000 & clrSelected) >> 16) |
-                            (0x00ff00 & clrSelected) |
-                            ((0x0000ff & clrSelected) << 16);
 
             CString strNativeBytes;
 
@@ -1041,7 +1037,12 @@ void CJunk::UpdateSelAmt(bool fTellSelectedColor /* = true*/)
                 }
             }
 
-            strMessage.Format(L"Native color #%s or RGB #%06X.", strNativeBytes.GetString(), clrSelected);
+            // RGBA storage to "RGB" display string
+            const uint32_t clrRGB = ((0xff0000 & clrSelected) >> 16) |
+                                     (0x00ff00 & clrSelected) |
+                                     ((0x0000ff & clrSelected) << 16);
+
+            strMessage.Format(L"Native color #%s or RGB #%06X.", strNativeBytes.GetString(), clrRGB);
 
             GetHost()->GetPalModDlg()->SetStatusText(strMessage.GetString());
         }
