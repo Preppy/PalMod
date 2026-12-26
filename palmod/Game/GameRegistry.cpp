@@ -16,6 +16,7 @@
 #include "Game_BMKNS_SNES.h"
 #include "Game_BnK_P.h"
 #include "Game_Breakers_A.h"
+#include "Game_BreakRev_A.h"
 #include "Game_BSSMSJR_SNES.h"
 #include "Game_BtlKRoad_A_DIR.h"
 #include "Game_CFE_P.h"
@@ -211,7 +212,7 @@
 bool GameFlagIsForImageViewer(SupportedGamesList nGameFlag) { return (nGameFlag == ImageViewer_PNG) || (nGameFlag == ImageViewer_RAW); };
 
 // When you add or change the data here, please also update the Read Me with that data.
-static_assert(NUM_GAMES == 309, "Increment after deciding whether to add the new game to the Read Me.");
+static_assert(NUM_GAMES == 311, "Increment after deciding whether to add the new game to the Read Me.");
 
 namespace KnownGameInfo
 {
@@ -232,6 +233,8 @@ namespace KnownGameInfo
     CGameClass* Make_BnK_P(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BnK_P(nConfirmedROMSize); }
     CGameClass* Make_BREAKERS_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BREAKERS_A(nConfirmedROMSize); }
     CGameClass* Make_BREAKERS_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BREAKERS_S(nConfirmedROMSize); }
+    CGameClass* Make_BREAKREV_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BREAKREV_A(nConfirmedROMSize); }
+    CGameClass* Make_BREAKREV_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BREAKREV_S(nConfirmedROMSize); }
     CGameClass* Make_BSSMSJR_SNES(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BSSMSJR_SNES(nConfirmedROMSize); }
     CGameClass* Make_BtlKRoad_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_BtlKRoad_A_DIR(nConfirmedROMSize); }
     CGameClass* Make_CFE_P(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_CFE_P(nConfirmedROMSize); }
@@ -644,17 +647,31 @@ namespace KnownGameInfo
         },
         {
             BREAKERS_A,
-            L"Breakers Revenge (Neo-Geo)",
-            { BREAKERS_A,       L"Breakers Revenge", L"Breakers Revenge (Neo-Geo)|245-p1.*|", GamePlatform::NEOGEO },
+            L"Breakers (Neo-Geo)",
+            { BREAKERS_A,       L"Breakers", L"Breakers (Neo-Geo)|230-p1.*|", GamePlatform::NEOGEO, GameSeries::NeoGeo_Breakers },
             Make_BREAKERS_A,
             CGame_BREAKERS_A::GetRule,
         },
         {
             BREAKERS_S,
-            L"Breakers Revenge (Breakers Collection for Steam)",
-            { BREAKERS_S,       L"Breakers Revenge", L"Breakers Revenge (Steam)|245-m68k.swbin|", GamePlatform::Steam },
+            L"Breakers (Breakers Collection for Steam)",
+            { BREAKERS_S,       L"Breakers", L"Breakers (Steam)|230-m68k.swbin|", GamePlatform::Steam, GameSeries::Steam_BreakersCollection },
             Make_BREAKERS_S,
             CGame_BREAKERS_S::GetRule,
+        },
+        {
+            BREAKREV_A,
+            L"Breakers Revenge (Neo-Geo)",
+            { BREAKREV_A,       L"Breakers Revenge", L"Breakers Revenge (Neo-Geo)|245-p1.*|", GamePlatform::NEOGEO, GameSeries::NeoGeo_Breakers },
+            Make_BREAKREV_A,
+            CGame_BREAKREV_A::GetRule,
+        },
+        {
+            BREAKREV_S,
+            L"Breakers Revenge (Breakers Collection for Steam)",
+            { BREAKREV_S,       L"Breakers Revenge", L"Breakers Revenge (Steam)|245-m68k.swbin|", GamePlatform::Steam, GameSeries::Steam_BreakersCollection },
+            Make_BREAKREV_S,
+            CGame_BREAKREV_S::GetRule,
         },
         {
             BSSMSJR_SNES,
@@ -2883,7 +2900,7 @@ namespace KnownGameInfo
         },
     };
 
-    static_assert(NUM_GAMES == 309, "New GameID defined: please update GameRegistry with the associated data.");
+    static_assert(NUM_GAMES == 311, "New GameID defined: please update GameRegistry with the associated data.");
 
     std::vector<CoreGameData> GameRegistry;
 

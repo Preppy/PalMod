@@ -1,5 +1,5 @@
 #include "StdAfx.h"
-#include "Game_BREAKERS_A.h"
+#include "Game_BREAKREV_A.h"
 
 struct sBreakers_CharacterDump
 {
@@ -52,7 +52,7 @@ sBreakers_CharacterDump breakersCharacterList[] =
     { L"Magaki", 0x499a000 }, // 0x499b600
 };
 
-void CGame_BREAKERS_A::DumpAllCharacters()
+void CGame_BREAKREV_A::DumpAllCharacters()
 {
     //Go through each character
     for (uint16_t iUnitCtr = 0; iUnitCtr < ARRAYSIZE(breakersCharacterList); iUnitCtr++)
@@ -68,7 +68,7 @@ void CGame_BREAKERS_A::DumpAllCharacters()
         {
             nCurrentCharacterOffset = breakersCharacterList[iUnitCtr].baseLocation + (0x200 * iButtonIndex);
 
-            strOutput.Format(L"const sGame_PaletteDataset BREAKERS_A_%s_PALETTES_%s[] =\r\n{\r\n", szCodeDesc, DEF_BUTTONLABEL_NEOGEO[iButtonIndex]);
+            strOutput.Format(L"const sGame_PaletteDataset BREAKREV_A_%s_PALETTES_%s[] =\r\n{\r\n", szCodeDesc, DEF_BUTTONLABEL_NEOGEO[iButtonIndex]);
             OutputDebugString(strOutput);
 
             if (breakersCharacterList[iUnitCtr].pszImageRefName)
@@ -142,12 +142,12 @@ void CGame_BREAKERS_A::DumpAllCharacters()
 
         StruprRemoveNonASCII(szCodeDesc, ARRAYSIZE(szCodeDesc), breakersCharacterList[iUnitCtr].pszCharacterName);
 
-        strOutput.Format(L"const sDescTreeNode BREAKERS_A_%s_COLLECTION[] =\r\n{\r\n", szCodeDesc);
+        strOutput.Format(L"const sDescTreeNode BREAKREV_A_%s_COLLECTION[] =\r\n{\r\n", szCodeDesc);
         OutputDebugString(strOutput);
 
         for (uint16_t nButtonNameIndex = 0; nButtonNameIndex < DEF_BUTTONLABEL_NEOGEO.size(); nButtonNameIndex++)
         {
-            strOutput.Format(L"    { L\"%s\", DESC_NODETYPE_TREE, (void*)BREAKERS_A_%s_PALETTES_%s, ARRAYSIZE(BREAKERS_A_%s_PALETTES_%s) },\r\n", DEF_BUTTONLABEL_NEOGEO[nButtonNameIndex], szCodeDesc, DEF_BUTTONLABEL_NEOGEO[nButtonNameIndex],
+            strOutput.Format(L"    { L\"%s\", DESC_NODETYPE_TREE, (void*)BREAKREV_A_%s_PALETTES_%s, ARRAYSIZE(BREAKREV_A_%s_PALETTES_%s) },\r\n", DEF_BUTTONLABEL_NEOGEO[nButtonNameIndex], szCodeDesc, DEF_BUTTONLABEL_NEOGEO[nButtonNameIndex],
                                                                                                                                             szCodeDesc, DEF_BUTTONLABEL_NEOGEO[nButtonNameIndex] );
             OutputDebugString(strOutput);
         }
@@ -162,7 +162,7 @@ void CGame_BREAKERS_A::DumpAllCharacters()
 
         StruprRemoveNonASCII(szCodeDesc, ARRAYSIZE(szCodeDesc), breakersCharacterList[iUnitCtr].pszCharacterName);
 
-        strOutput.Format(L"    { L\"%s\", DESC_NODETYPE_TREE, (void*)BREAKERS_A_%s_COLLECTION, ARRAYSIZE(BREAKERS_A_%s_COLLECTION) },\r\n", breakersCharacterList[iUnitCtr].pszCharacterName, szCodeDesc, szCodeDesc);
+        strOutput.Format(L"    { L\"%s\", DESC_NODETYPE_TREE, (void*)BREAKREV_A_%s_COLLECTION, ARRAYSIZE(BREAKREV_A_%s_COLLECTION) },\r\n", breakersCharacterList[iUnitCtr].pszCharacterName, szCodeDesc, szCodeDesc);
         OutputDebugString(strOutput);
     }
 }

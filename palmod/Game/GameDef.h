@@ -72,7 +72,7 @@ enum SupportedGamesList
     SFIII3_A_DIR_10,
     KOFXI_A,
     NGBC_A,
-    BREAKERS_A,
+    BREAKREV_A,
     SFIII3_A_DIR_4rd,
     BLEACH_DS,
     KOF03_A,
@@ -212,7 +212,7 @@ enum SupportedGamesList
     SFTM_A,
     HIppo_GBA,
     GGXXACP_Wii,
-    BREAKERS_S,
+    BREAKREV_S,
     FightFever_A,
     TekkenAdvance_GBA,
     P4AU_FightClub,
@@ -333,6 +333,8 @@ enum SupportedGamesList
     GuiltyGearXAE_GBA,
     MKDA_GBA,
     MKTE_GBA,
+    BREAKERS_A,
+    BREAKERS_S,
 
     // This needs to be last and is used as a static_assert canary so you remember to update needed areas.
     NUM_GAMES
@@ -373,6 +375,7 @@ enum class GameSeries
     Sega_NAOMI,
 
     NeoGeo_ArtOfFighting,
+    NeoGeo_Breakers,
     NeoGeo_FatalFury,
     NeoGeo_KOF,
     NeoGeo_LastBlade,
@@ -388,6 +391,7 @@ enum class GameSeries
     Nintendo_GBA,
     Nintendo_SNES,
 
+    Steam_BreakersCollection,
     Steam_CapcomFightCollection,
     Steam_CapcomFightCollection2,
     Steam_MvCC,

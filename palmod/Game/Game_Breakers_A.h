@@ -8,20 +8,20 @@ private:
     static inline const sDirectoryLoadingData m_sFileLoadingData =
     {
         {
-            { L"245-p1.p1", 0x200000 },
+            { L"230-p1.p1", 0x200000 },
         },
         FileReadType::Sequential,
     };
 
     const std::vector<sCRC32ValueSet> m_rgCRC32Data =
     {
-        { L"Breakers Revenge (Neo-Geo)", L"245-p1.p1", 0xc828876d, 0 },
-        { L"Breakers Revenge (Neo-Geo)", L"245-p1.bin", 0xc828876d, 0 },
+        { L"Breakers (Neo-Geo)", L"230-p1.p1", 0xED24A6E6, 0 },
+        { L"Breakers (Neo-Geo)", L"230-p1.bin", 0xED24A6E6, 0 },
     };
 
     const sCoreGameData m_sCoreGameData
     {
-        L"Breakers Revenge (Neo-Geo)",
+        L"Breakers (Neo-Geo)",
         BREAKERS_A,
         IMGDAT_SECTION_BREAKREV,
         BREAKERS_A_IMGIDS_USED,
@@ -34,12 +34,10 @@ private:
         m_rgCRC32Data,
         BREAKERS_A_UNITS,
         ARRAYSIZE(BREAKERS_A_UNITS),
-        L"BreakersRevE.txt",            // Extra filename
-        467,                            // Count of palettes listed in the header
-        0x10dd32,                       // Lowest known location used for palettes
+        L"BreakersE.txt",            // Extra filename
+        318,                            // Count of palettes listed in the header
+        0x121eb6,                       // Lowest known location used for palettes
     };
-
-    static void DumpAllCharacters();
 
 public:
     CGame_BREAKERS_A(uint32_t nConfirmedROMSize) { InitializeGame(nConfirmedROMSize, m_sCoreGameData); };
@@ -53,19 +51,19 @@ private:
     static inline const sDirectoryLoadingData m_sFileLoadingData =
     {
         {
-            { L"245-m68k.swbin", 0x200000 },
+            { L"230-m68k.swbin", 0x200000 },
         },
         FileReadType::Sequential,
     };
 
     const std::vector<sCRC32ValueSet> m_rgCRC32Data =
     {
-        { L"Breakers Revenge (Breakers Collection for Steam)", L"245-m68k.swbin", 0xc828876d, 0 },
+        { L"Breakers (Breakers Collection for Steam)", L"230-m68k.swbin", 0xc828876d, 0 },
     };
 
     const sCoreGameData m_sCoreGameData
     {
-        L"Breakers Revenge (Breakers Collection for Steam)",
+        L"Breakers (Breakers Collection for Steam)",
         BREAKERS_S,
         IMGDAT_SECTION_BREAKREV,
         BREAKERS_A_IMGIDS_USED,
@@ -78,9 +76,9 @@ private:
         m_rgCRC32Data,
         BREAKERS_A_UNITS,
         ARRAYSIZE(BREAKERS_A_UNITS),
-        L"BreakersRevE.txt",            // Extra filename
-        415,                            // Count of palettes listed in the header
-        0x10dd32,                       // Lowest known location used for palettes
+        L"BreakersE.txt",            // Extra filename
+        318,                            // Count of palettes listed in the header
+        0x121eb6,                       // Lowest known location used for palettes
     };
 
 public:

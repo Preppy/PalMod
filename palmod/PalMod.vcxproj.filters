@@ -715,6 +715,9 @@
     <Filter Include="Games\Nintendo\GBA\Mortal Kombat: Tournament Edition">
       <UniqueIdentifier>{035742e1-3604-4de2-b0bf-25229b859200}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Games\Neo-Geo\Breakers">
+      <UniqueIdentifier>{5a634494-a687-41c2-b058-7f9ae8523b0a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Game\Game_MVC2_D.cpp">
@@ -884,9 +887,6 @@
     </ClCompile>
     <ClCompile Include="Game\Game_NGBC_A.cpp">
       <Filter>Games\Neo-Geo\NeoGeo Battle Colliseum</Filter>
-    </ClCompile>
-    <ClCompile Include="Game\Game_Breakers_A.cpp">
-      <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
     </ClCompile>
     <ClCompile Include="Game\Game_KOF03_A.cpp">
       <Filter>Games\Neo-Geo\KOF03_A</Filter>
@@ -1187,6 +1187,9 @@
     </ClCompile>
     <ClCompile Include="Game\Game_MK3_A.cpp">
       <Filter>Games\Other Platforms\Mortal Kombat 3 %28Arcade%29</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Game_BreakRev_A.cpp">
+      <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1504,12 +1507,6 @@
     </ClInclude>
     <ClInclude Include="Game\NGBC_A_DEF.h">
       <Filter>Games\Neo-Geo\NeoGeo Battle Colliseum</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Breakers_A_DEF.h">
-      <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
-    </ClInclude>
-    <ClInclude Include="Game\Game_Breakers_A.h">
-      <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
     </ClInclude>
     <ClInclude Include="Game\Bleach_DS_DEF.h">
       <Filter>Games\Nintendo\DS\Bleach DS %28NDS%29</Filter>
@@ -2548,6 +2545,18 @@
     </ClInclude>
     <ClInclude Include="Game\MKDA_GBA_DEF.h">
       <Filter>Games\Nintendo\GBA\Mortal Kombat: Deadly Alliance %28GBA%29</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Breakers_A_DEF.h">
+      <Filter>Games\Neo-Geo\Breakers</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game_Breakers_A.h">
+      <Filter>Games\Neo-Geo\Breakers</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\BreakRev_A_DEF.h">
+      <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game_BreakRev_A.h">
+      <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

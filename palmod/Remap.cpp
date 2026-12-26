@@ -115,7 +115,22 @@ void CMFCEditBrowseCtrlFunctional::OnBrowse()
 
 void CMFCEditBrowseCtrlFunctional::UpdateDefaultFileName(LPCTSTR lpszDefFileName)
 {
+    // Change to the new but keep the selected path if any
     m_strDefFileName = SanitizeFileName(lpszDefFileName);
+
+    CString strOld;
+
+    GetWindowText(strOld);
+    
+    const int fSlash = strOld.ReverseFind(L'\\');
+    const int bSlash = strOld.ReverseFind(L'/');
+    const int maxSlash = max(fSlash, bSlash);
+
+    if (maxSlash > 2)
+    {
+        m_strDefFileName = strOld.Left(maxSlash + 1) + m_strDefFileName;
+    }
+
     SetWindowText(m_strDefFileName.GetString());
 }
 
