@@ -334,3 +334,8 @@ const std::vector<LPCWSTR> DEF_BUTTONLABEL_GBA_GGXAE =
 {
     L"A", L"B", L"Start", L"L", L"R", L"Mirror", L"Edit (Unused)"
 };
+
+const std::vector<LPCWSTR> DEF_BUTTONLABEL_DBAGCE_EDIT4 =
+{
+    L"Edit 1", L"Edit 2", L"Edit 3", L"Edit 4"
+};

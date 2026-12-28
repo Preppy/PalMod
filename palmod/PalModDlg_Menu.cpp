@@ -24,7 +24,7 @@ void CPalModDlg::OnLoadGameByDirectory(SupportedGamesList nGameFlag)
         CString strGet;
         LPCWSTR pszExtraInfo = nullptr;
 
-        static_assert(NUM_GAMES == 311, "Increment after deciding whether to add game directory loading hints.");
+        static_assert(NUM_GAMES == 313, "Increment after deciding whether to add game directory loading hints.");
 
         switch (nGameFlag)
         {
@@ -45,7 +45,11 @@ void CPalModDlg::OnLoadGameByDirectory(SupportedGamesList nGameFlag)
                 break;
             case DaemonBride_NL:
             case DaemonBrideAG_NL:
-                pszExtraInfo = L"Select the main game folder that contains the 'Flashrom' folder.";
+            case DaemonBrideAG_S:
+                pszExtraInfo = L"Select the main game folder that contains the 'flashrom' folder.";
+                break;
+            case DaemonBrideAG_CE_S:
+                pszExtraInfo = L"Select the main 'DaemonBride' game folder that contains the 'ColorEdit' folder.";
                 break;
             case DANKUGA_A:
                 pszExtraInfo = L"We need the dkg_mpr* files from dankuga.zip.";

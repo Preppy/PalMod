@@ -212,7 +212,7 @@
 bool GameFlagIsForImageViewer(SupportedGamesList nGameFlag) { return (nGameFlag == ImageViewer_PNG) || (nGameFlag == ImageViewer_RAW); };
 
 // When you add or change the data here, please also update the Read Me with that data.
-static_assert(NUM_GAMES == 311, "Increment after deciding whether to add the new game to the Read Me.");
+static_assert(NUM_GAMES == 313, "Increment after deciding whether to add the new game to the Read Me.");
 
 namespace KnownGameInfo
 {
@@ -251,6 +251,8 @@ namespace KnownGameInfo
     CGameClass* Make_CYBERBOTS_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_Cyberbots_A(nConfirmedROMSize); }
     CGameClass* Make_CYBERBOTS_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_Cyberbots_S(nConfirmedROMSize); }
     CGameClass* Make_DaemonBrideAG_NL(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_DaemonBrideAG_NL(nConfirmedROMSize); }
+    CGameClass* Make_DaemonBrideAG_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_DaemonBrideAG_S(nConfirmedROMSize); }
+    CGameClass* Make_DaemonBrideAG_CE_S(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_DaemonBrideAG_CE_S(nConfirmedROMSize); }
     CGameClass* Make_DaemonBride_NL(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_DaemonBride_NL(nConfirmedROMSize); }
     CGameClass* Make_DANKUGA_A(uint32_t /* nConfirmedROMSize */, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_DanKuGa_A_DIR(INVALID_VALUE_32); }
     CGameClass* Make_Daraku_A(uint32_t nConfirmedROMSize, int /* nExtraGameData */, LPCWSTR /* pszFilePath */) { return new CGame_Daraku_A(nConfirmedROMSize); }
@@ -803,6 +805,26 @@ namespace KnownGameInfo
             CGame_DaemonBrideAG_NL::GetNextRule,
             CGame_DaemonBrideAG_NL::GetRuleCtr,
             CGame_DaemonBrideAG_NL::ResetRuleCtr,
+        },
+        {
+            DaemonBrideAG_S,
+            L"DaemonBride:Additional Gain (Steam)",
+            {},
+            Make_DaemonBrideAG_S,
+            CGame_DaemonBrideAG_S::GetRule,
+            CGame_DaemonBrideAG_S::GetNextRule,
+            CGame_DaemonBrideAG_S::GetRuleCtr,
+            CGame_DaemonBrideAG_S::ResetRuleCtr,
+        },
+        {
+            DaemonBrideAG_CE_S,
+            L"DaemonBride:Additional Gain Color Edit (Steam)",
+            {},
+            Make_DaemonBrideAG_CE_S,
+            CGame_DaemonBrideAG_CE_S::GetRule,
+            CGame_DaemonBrideAG_CE_S::GetNextRule,
+            CGame_DaemonBrideAG_CE_S::GetRuleCtr,
+            CGame_DaemonBrideAG_CE_S::ResetRuleCtr,
         },
         {
             DANKUGA_A,
@@ -2900,7 +2922,7 @@ namespace KnownGameInfo
         },
     };
 
-    static_assert(NUM_GAMES == 311, "New GameID defined: please update GameRegistry with the associated data.");
+    static_assert(NUM_GAMES == 313, "New GameID defined: please update GameRegistry with the associated data.");
 
     std::vector<CoreGameData> GameRegistry;
 

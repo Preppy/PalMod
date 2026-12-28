@@ -675,6 +675,8 @@ BEGIN
             BEGIN
                 MENUITEM "Daemon Bride (NESICAxLive)",  ID_LD_DAEMONBRIDE_NL
                 MENUITEM "Daemon Bride: Additional Gain (NESICAxLive)", ID_LD_DAEMONBRIDEAG_NL
+                MENUITEM "DaemonBride:Additional Gain (Steam)", ID_LD_DAEMONBRIDEAG_S
+                MENUITEM "DaemonBride:Additional Gain Color Edit (Steam)", ID_LD_DAEMONBRIDEAG_CE_S
             END
             MENUITEM "Dan-Ku-Ga",                   ID_LOADDIRECTORY_DANKUGA
             MENUITEM "Dengeki Bunko: Fighting Climax IGNITION", ID_LD_DBFCI

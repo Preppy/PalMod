@@ -395,6 +395,8 @@ private:
     afx_msg void OnLoadDir_Dankuga()        { OnLoadGameByDirectory(DANKUGA_A); };
     afx_msg void OnLoadDir_DaemonBride()    { OnLoadGameByDirectory(DaemonBride_NL); };
     afx_msg void OnLoadDir_DaemonBrideAG()  { OnLoadGameByDirectory(DaemonBrideAG_NL); };
+    afx_msg void OnLoadDir_DaemonBrideAG_S() { OnLoadGameByDirectory(DaemonBrideAG_S); };
+    afx_msg void OnLoadDir_DaemonBrideAG_CE_S() { OnLoadGameByDirectory(DaemonBrideAG_CE_S); };
 
     afx_msg void OnLoadDir_DBFCI()          { OnLoadGameByDirectory(DBFCI_A); };
     afx_msg void OnLoadDir_GGML_P()         { OnLoadGameByDirectory(GGML_P); };
