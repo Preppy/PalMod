@@ -634,6 +634,9 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
 {
     std::vector<sTextureData> rgLayerSlices;
 
+    m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
+    m_nFadevalInUse = 0;
+
     if (m_rgTextureLoadedFromFile.dataType == TextureDataType::RGBA)
     {
         // hard mode.  slice the RGBA preview up based upon palettes
@@ -651,7 +654,6 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
 
         // This bit is because CPS3 display is rgb777, but some emulators use rgb888 representations.
         const bool fGameIsCPS3 = (currColMode == ColMode::COLMODE_RGB555_LE_CPS3) || (currColMode == ColMode::COLMODE_RGB555_BE_CPS3);
-        m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
 
         std::vector<std::vector<COLORREF>> rgrgPaletteSetToUse = m_rgrgPaletteSet;
 
@@ -680,13 +682,13 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
             {
                 if (fUseWinKawaksShiftFirst)
                 {
-                    strMsg = L"RGBA matching via WinKawaks NeoGeo math...";
+                    strMsg = L"RGB matching via WinKawaks NeoGeo math...";
                     m_rgbaMathQuirkInUse = RGBAImportMathQuirk::Quirked_WinKawaks_NeoGeo;
                     quirkSecondTry = RGBAImportMathQuirk::None;
                 }
                 else
                 {
-                    strMsg = L"RGBA matching via NeoGeo math...";
+                    strMsg = L"RGB matching via NeoGeo math...";
                     m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
                     quirkSecondTry = RGBAImportMathQuirk::Quirked_WinKawaks_NeoGeo;
                 }
@@ -695,13 +697,13 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
             {
                 if (fUseWinKawaksShiftFirst)
                 {
-                    strMsg = L"RGBA matching via WinKawaks CPSx math...";
+                    strMsg = L"RGB matching via WinKawaks CPSx math...";
                     m_rgbaMathQuirkInUse = RGBAImportMathQuirk::Quirked_WinKawaks_CPS;
                     quirkSecondTry = RGBAImportMathQuirk::None;
                 }
                 else
                 {
-                    strMsg = L"RGBA matching via CPSx math...";
+                    strMsg = L"RGB matching via CPSx math...";
                     m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
                     quirkSecondTry = RGBAImportMathQuirk::Quirked_WinKawaks_CPS;
                 }
@@ -765,6 +767,7 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
 
             std::vector<std::vector<std::vector<COLORREF>>> rgrgrgCPS3MAMEFadePalettes;
             std::vector<std::vector<std::vector<COLORREF>>> rgrgrgCPS3FBNeoFadePalettes;
+            std::vector<uint32_t> rgnFadevalList;
 
             uint32_t fadeval = 0x40400040;
             DWORD dwForcedfadeval = CRegProc::GetPreviewImport_CPS3fadeval(0x5f);
@@ -775,16 +778,19 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                 switch (iLevel)
                 {
                     case 0:
-                        fadeval = 0;
-                        break;
-                    case 1:
                         if (CPS3fadevalUsage == CRegProc::fadeval_usage::SpecificValue)
                         {
-                            fadeval = ((dwForcedfadeval & 0x7f) << 24) ||
-                                      ((dwForcedfadeval & 0x7f) << 16) ||
+                            fadeval = ((dwForcedfadeval & 0x7f) << 24) |
+                                      ((dwForcedfadeval & 0x7f) << 16) |
                                        (dwForcedfadeval & 0x7f);
                         }
-                        else if (CPS3fadevalUsage == CRegProc::fadeval_usage::DontUse)
+                        else
+                        {
+                            fadeval = 0;
+                        }                        
+                        break;
+                    case 1:
+                        if (CPS3fadevalUsage != CRegProc::fadeval_usage::TryAll)
                         {
                             fadeval = 0x80808080;
                         }
@@ -793,13 +799,6 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                             fadeval = 0x40400040;
                         }
                         break;
-                    case 2:
-                        if (CPS3fadevalUsage == CRegProc::fadeval_usage::SpecificValue)
-                        {
-                            fadeval = 0x80808080;
-                            break;
-                        }
-                        __fallthrough;
                     default:
                         fadeval += 0x01010001;
                         break;
@@ -833,12 +832,7 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
 
                 rgrgrgCPS3MAMEFadePalettes.push_back(rgrgCPS3MAMEPalettes);
                 rgrgrgCPS3FBNeoFadePalettes.push_back(rgrgCPS3FBNeoPalettes);
-            }
-
-            if (fUseDifferingCPS3LogicFirst)
-            {
-                OutputDebugString(L"CPreviewImportManager::_GetSlicesFromLoadedTexture: RGBA import: Using FBNeo quirked math for matching to start.\r\n");
-                m_rgbaMathQuirkInUse = RGBAImportMathQuirk::Quirked_FBNeo_CPS3;
+                rgnFadevalList.push_back(fadeval);
             }
 
             std::vector<float> rgflAccuracy;
@@ -846,7 +840,8 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
 
             for (size_t iPalSet = 0; iPalSet < 2; iPalSet++)
             {
-                if ((flBestAccuracyFound > 0.0f) && (iPalSet != 0))
+                if ((flBestAccuracyFound > 0.0f) &&
+                    ((iPalSet != 0) && (CPS3MathPath != CRegProc::MathPath::UseBestMatch)))
                 {
                     break;
                 }
@@ -857,10 +852,10 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                 {
                     case 0:
                     default:
-                        quirkInUse = (CPS3MathPath == CRegProc::MathPath::TryNormalFirst) ? RGBAImportMathQuirk::None : RGBAImportMathQuirk::Quirked_FBNeo_CPS3;
+                        quirkInUse = !fUseDifferingCPS3LogicFirst ? RGBAImportMathQuirk::None : RGBAImportMathQuirk::Quirked_FBNeo_CPS3;
                         break;
                     case 1:
-                        quirkInUse = (CPS3MathPath == CRegProc::MathPath::TryNormalFirst) ? RGBAImportMathQuirk::Quirked_FBNeo_CPS3 : RGBAImportMathQuirk::None;
+                        quirkInUse = !fUseDifferingCPS3LogicFirst ? RGBAImportMathQuirk::Quirked_FBNeo_CPS3 : RGBAImportMathQuirk::None;
                         break;
                 }
 
@@ -883,7 +878,14 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                 {
                     float flAccuracyLevel = 0.0f;
 
-                    strMsg.Format(L"RGBA matching using %s, attempt %zu of %zu...", strMathDesc.GetString(), iPaletteSet + 1, prgrgPaletteCollection->size());
+                    if (rgnFadevalList[iPaletteSet] == 0)
+                    {
+                        strMsg.Format(L"RGB matching using %s, attempt %zu of %zu...", strMathDesc.GetString(), iPaletteSet + 1, prgrgPaletteCollection->size());
+                    }
+                    else
+                    {
+                        strMsg.Format(L"RGB matching using %s, attempt %zu of %zu (fadeval 0x%X)...", strMathDesc.GetString(), iPaletteSet + 1, prgrgPaletteCollection->size(), rgnFadevalList[iPaletteSet] & 0x7f);
+                    }
                     GetHost()->GetPalModDlg()->SetStatusText(strMsg.GetString());
                     strMsg += L"\r\n";
                     OutputDebugString(strMsg.GetString());
@@ -895,15 +897,19 @@ std::vector<sTextureData> CPreviewImportManager::_GetSlicesFromLoadedTexture()
                         m_rgbaMathQuirkInUse = quirkInUse;
                         rgLayerSlices = theseSlices;
                         flBestAccuracyFound = flAccuracyLevel;
+                        m_nFadevalInUse = rgnFadevalList[iPaletteSet] & 0x7f;
                     }
 
                     rgflAccuracy.push_back(flAccuracyLevel);
                 }
+
+                strMsg.Format(L"\tBest match so far is %f%% for fadeval 0x%X.\r\n", flBestAccuracyFound, m_nFadevalInUse & 0x7f);
+                OutputDebugString(strMsg.GetString());
             }
         }
         else // all other systems: simple mode
         {
-            strMsg = L"RGBA matching via math...";
+            strMsg = L"RGB matching via math...";
             float flAccuracyLevel = 0.0f;
             rgLayerSlices = m_rgTextureLoadedFromFile.GetSlicesFromRGBA(m_currTransparencyWriteMode, rgrgPaletteSetToUse, m_rgbaMathQuirkInUse, flAccuracyLevel);
         }
@@ -1386,6 +1392,21 @@ void CPreviewImportManager::UpdateDisplayedPreview()
                 case RGBAImportMathQuirk::Quirked_FBNeo_CPS3:
                     strInfo += " Using FBNeo math.";
                     break;
+            }
+
+            if (m_nFadevalInUse)
+            {
+                const CRegProc::fadeval_usage CPS3fadevalUsage = CRegProc::GetPreviewImport_CPS3fadevalUsage(CRegProc::fadeval_usage::DontUse);
+
+                if (CPS3fadevalUsage == CRegProc::fadeval_usage::TryAll)
+                {
+                    strAddendum.Format(L" Best fadeval: 0x%X.", m_nFadevalInUse);
+                }
+                else
+                {
+                    strAddendum.Format(L" fadeval: 0x%X.", m_nFadevalInUse);
+                }
+                strInfo += strAddendum;
             }
         }
         else

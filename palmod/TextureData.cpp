@@ -304,14 +304,20 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
         CGameClass* CurrGame = GetHost()->GetCurrGame();
 #endif
 
+        // We track our match counts so that we know if we match more than one color total
+        // and know how many total pixels we watched.
+        std::vector<std::map<size_t, size_t>> rgrgMatchedColors;
+
         for (size_t iLayer = 0; iLayer < rgrgPaletteSet.size(); iLayer++)
         {
             rgSlicedData.at(iLayer).dimensions = dimensions;
             rgSlicedData.at(iLayer).indexedPixels.resize(dimensions.GetPixelCount());
+
+            std::map<size_t, size_t> rgMatchedColorsTracker;
+            rgrgMatchedColors.push_back(rgMatchedColorsTracker);
         }
         
         const size_t nSizeInPixels = static_cast<size_t>(rgbaPixels.size() / 4);
-        size_t nMatchedPixelCount = 0;
 
         for (size_t iCurrentPixel = 0; iCurrentPixel < nSizeInPixels; iCurrentPixel++)
         {
@@ -351,7 +357,9 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
             
             if (a) // not transparent
             {
-                for (size_t iPalette = 0; iPalette < rgrgPaletteSet.size(); iPalette++)
+                bool fFoundMatch = false;
+
+                for (size_t iPalette = 0; (iPalette < rgrgPaletteSet.size()) && !fFoundMatch; iPalette++)
                 {
                     for (size_t iPaletteColor = 0; iPaletteColor < rgrgPaletteSet[iPalette].size(); iPaletteColor++)
                     {
@@ -365,7 +373,9 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
                             // previous to slicing, establish each pixel in its own band
                             rgSlicedData[iPalette].indexedPixels[iCurrentPixel] = static_cast<uint8_t>(iPaletteColor);
                             rgSlicedData[iPalette].textureHasColorData = true;
-                            nMatchedPixelCount++;
+
+                            rgrgMatchedColors[iPalette][iPaletteColor]++;
+                            fFoundMatch = true;
                             break;
                         }
                     }
@@ -375,18 +385,47 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
 
         if (nSizeInPixels)
         {
-            flAccuracyLevel = (static_cast<float>(nMatchedPixelCount) / static_cast<float>(nSizeInPixels)) * 100.0f;
+            size_t nMatchedPixelCount = 0;
+            size_t nMatchedSpecificColorsCount = 0;
+
+            for (size_t iPalette = 0; iPalette < rgrgMatchedColors.size(); iPalette++)
+            {
+                nMatchedSpecificColorsCount += rgrgMatchedColors[iPalette].size();
+
+                for (const auto& [color, count] : rgrgMatchedColors[iPalette])
+                {
+                    nMatchedPixelCount += count;
+                }
+            }
+
+            if (nMatchedSpecificColorsCount > 1)
+            {
+                flAccuracyLevel = (static_cast<float>(nMatchedPixelCount) / static_cast<float>(nSizeInPixels)) * 100.0f;
+            }
+            else
+            {
+                OutputDebugString(L"\tIgnoring these matches: just one color was matched which implies background or other single bogus match.\r\n");
+                flAccuracyLevel = 0;
+            }
         }
         else
         {
-            flAccuracyLevel = 0;
+            flAccuracyLevel = 0.0f;
         }
 
         CString strMsg;
 
         for (size_t iPalette = 0; iPalette < rgrgPaletteSet.size(); iPalette++)
         {
-            strMsg.Format(L"\tLayer %zu: color matches %sfound.\r\n", iPalette, rgSlicedData[iPalette].textureHasColorData ? L"" : L"NOT ");
+            if (rgSlicedData[iPalette].textureHasColorData)
+            {
+                strMsg.Format(L"\tLayer %zu: %zu color matches found.\r\n", iPalette, rgrgMatchedColors[iPalette].size());
+            }
+            else
+            {
+                strMsg.Format(L"\tLayer %zu: color matches not found.\r\n", iPalette);
+            }            
+
             OutputDebugString(strMsg.GetString());
         }
 

@@ -136,7 +136,9 @@ protected:
     std::vector<std::vector<COLORREF>> m_rgrgPaletteSet;
     PALWriteOutputOptions m_currTransparencyWriteMode = PALWriteOutputOptions::WRITE_MAX;
 
+    // These two handle reporting to the user any special tricks we use during preview import
     RGBAImportMathQuirk m_rgbaMathQuirkInUse = RGBAImportMathQuirk::None;
+    uint32_t m_nFadevalInUse = 0;
 
     int m_nCurrentSel_Dimensions = 0;
 
