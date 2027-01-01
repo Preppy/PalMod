@@ -58,7 +58,10 @@ struct sTextureData
     bool HaveAnyData() { return !indexedPixels.empty() || !rgbaPixels.empty(); };
     bool DimensionsAreValid();
 
-    std::vector<sTextureData> GetSlicesFromRGBA(PALWriteOutputOptions writeOptions, std::vector<std::vector<COLORREF>> rgrgPaletteSet, RGBAImportMathQuirk importQuirk);
+    std::vector<sTextureData> GetSlicesFromRGBA(PALWriteOutputOptions writeOptions,
+                                                std::vector<std::vector<COLORREF>> rgrgPaletteSet,
+                                                RGBAImportMathQuirk importQuirk,
+                                                float& flAccuracyLevel);
 
     void Resize(sImageDimensions newSize, sImageDisplayOffsets offset = {});
     void Merge(sTextureData mergeAbove, sImageDisplayOffsets offset = {});

@@ -283,7 +283,10 @@ RECT sTextureData::GetUsedRect()
     return usedRect;
 }
 
-std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions writeLength, std::vector<std::vector<COLORREF>> rgrgPaletteSet, RGBAImportMathQuirk importQuirk)
+std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions writeLength,
+                                                            std::vector<std::vector<COLORREF>> rgrgPaletteSet,
+                                                            RGBAImportMathQuirk importQuirk,
+                                                            float& flAccuracyLevel)
 {
 #ifdef DUMP_COLOR_FREQUENCY_MAP
     // left as an exercise to the reader...
@@ -308,6 +311,7 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
         }
         
         const size_t nSizeInPixels = static_cast<size_t>(rgbaPixels.size() / 4);
+        size_t nMatchedPixelCount = 0;
 
         for (size_t iCurrentPixel = 0; iCurrentPixel < nSizeInPixels; iCurrentPixel++)
         {
@@ -361,6 +365,7 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
                             // previous to slicing, establish each pixel in its own band
                             rgSlicedData[iPalette].indexedPixels[iCurrentPixel] = static_cast<uint8_t>(iPaletteColor);
                             rgSlicedData[iPalette].textureHasColorData = true;
+                            nMatchedPixelCount++;
                             break;
                         }
                     }
@@ -368,14 +373,25 @@ std::vector<sTextureData> sTextureData::GetSlicesFromRGBA(PALWriteOutputOptions 
             }
         }
 
+        if (nSizeInPixels)
+        {
+            flAccuracyLevel = (static_cast<float>(nMatchedPixelCount) / static_cast<float>(nSizeInPixels)) * 100.0f;
+        }
+        else
+        {
+            flAccuracyLevel = 0;
+        }
+
         CString strMsg;
 
         for (size_t iPalette = 0; iPalette < rgrgPaletteSet.size(); iPalette++)
         {
             strMsg.Format(L"\tLayer %zu: color matches %sfound.\r\n", iPalette, rgSlicedData[iPalette].textureHasColorData ? L"" : L"NOT ");
-
             OutputDebugString(strMsg.GetString());
         }
+
+        strMsg.Format(L"\tMatch accuracy level: %f.\r\n", flAccuracyLevel);
+        OutputDebugString(strMsg.GetString());
     }
     else
     {

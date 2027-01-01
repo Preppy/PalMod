@@ -1191,6 +1191,9 @@
     <ClCompile Include="Game\Game_BreakRev_A.cpp">
       <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
     </ClCompile>
+    <ClCompile Include="PreviewImportMath.cpp">
+      <Filter>Images\Preview Import</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\Game_MVC2_D.h">
@@ -2557,6 +2560,9 @@
     </ClInclude>
     <ClInclude Include="Game\Game_BreakRev_A.h">
       <Filter>Games\Neo-Geo\Breakers Revenge</Filter>
+    </ClInclude>
+    <ClInclude Include="PreviewImportMath.h">
+      <Filter>Images\Preview Import</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

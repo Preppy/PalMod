@@ -369,6 +369,7 @@
     <ClCompile Include="PNGfiles.cpp" />
     <ClCompile Include="PreviewDlg.cpp" />
     <ClCompile Include="PreviewImport.cpp" />
+    <ClCompile Include="PreviewImportMath.cpp" />
     <ClCompile Include="PRPLfiles.cpp" />
     <ClCompile Include="PS3OEfiles.cpp" />
     <ClCompile Include="RAWfiles.cpp" />
@@ -833,6 +834,7 @@
     <ClInclude Include="PNGfiles.h" />
     <ClInclude Include="PreviewDlg.h" />
     <ClInclude Include="PreviewImport.h" />
+    <ClInclude Include="PreviewImportMath.h" />
     <ClInclude Include="RAWfiles.h" />
     <ClInclude Include="RegProc.h" />
     <ClInclude Include="Resource.h" />

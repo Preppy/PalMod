@@ -50,8 +50,11 @@ constexpr auto c_nPrefImageExportForNumber = L"imgout_PrefPrevCount_%u";
 // Incremented this because we are changing it to ON at this time.
 constexpr auto c_prevPreviewDropsArePalettes = L"prev_DropsArePalettes3";
 constexpr auto c_prevTrimImportedPreviews = L"prev_DropsTrimPreview";
-constexpr auto c_prevPreviewImportsKawaksFirst = L"prev_DropsTryKawaksFirst";
-constexpr auto c_prevPreviewImportsUseFullCPS3 = L"prev_ImportsUseFullCPS3";
+constexpr auto c_prevPreviewImportsCPSxMathPath = L"prev_ImportsCPSxMathPath";
+constexpr auto c_prevPreviewImportsCPS3MathPath = L"prev_ImportsCPS3MathPath";
+constexpr auto c_prevPreviewImportsCPS3fadeval_usage = L"prev_ImportsCPS3fadeval_usage";
+constexpr auto c_prevPreviewImportsCPS3fadeval = L"prev_ImportsCPS3fadeval";
+
 constexpr auto c_prevAllowAutoPreviewFallback = L"prev_AllowAutoPreviewFallback";
 constexpr auto c_prevPreviewImport_AlignToBottom = L"previewImport_AlignToBottom";
 constexpr auto c_prevPreviewImport_AutoPreview = L"previewImport_AutoPreview";
@@ -209,10 +212,30 @@ public:
     static DWORD GetPreviewImport_PalBoxes_Rect(DWORD dwFallbackValue) { return GetDWORDValueForKeyName(c_prevPreviewImport_PalBoxes_Rect, dwFallbackValue); };
     static void SetPreviewImport_PalBoxes_Rect(DWORD dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImport_PalBoxes_Rect, dwNewValue); };
 
-    static BOOL GetPreviewImport_WinKawaksFirst(DWORD dwFallbackValue) { return GetDWORDValueForKeyName(c_prevPreviewImportsKawaksFirst, dwFallbackValue); };
-    static void SetPreviewImport_WinKawaksFirst(DWORD dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImportsKawaksFirst, dwNewValue); };
-    static BOOL GetPreviewImport_UseFullCPS3(DWORD dwFallbackValue) { return GetDWORDValueForKeyName(c_prevPreviewImportsUseFullCPS3, dwFallbackValue); };
-    static void SetPreviewImport_UseFullCPS3(DWORD dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImportsUseFullCPS3, dwNewValue); };
+    enum MathPath : DWORD
+    {
+        TryNormalFirst,
+        TryQuirkedFirst,
+        UseBestMatch,
+    };
+
+    static MathPath GetPreviewImport_CPSxMathPath(MathPath dwFallbackValue) { return static_cast<MathPath>(GetDWORDValueForKeyName(c_prevPreviewImportsCPSxMathPath, static_cast<DWORD>(dwFallbackValue))); };
+    static void SetPreviewImport_CPSxMathPath(MathPath dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImportsCPSxMathPath, static_cast<DWORD>(dwNewValue)); };
+    static MathPath GetPreviewImport_CPS3MathPath(MathPath dwFallbackValue) { return static_cast<MathPath>(GetDWORDValueForKeyName(c_prevPreviewImportsCPS3MathPath, static_cast<DWORD>(dwFallbackValue))); };
+    static void SetPreviewImport_CPS3MathPath(MathPath dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImportsCPS3MathPath, static_cast<DWORD>(dwNewValue)); };
+    
+    enum fadeval_usage: DWORD
+    {
+        DontUse,
+        TryAll,
+        SpecificValue,
+    };
+
+    static fadeval_usage GetPreviewImport_CPS3fadevalUsage(fadeval_usage dwFallbackValue) { return static_cast<fadeval_usage>(GetDWORDValueForKeyName(c_prevPreviewImportsCPS3fadeval_usage, static_cast<fadeval_usage>(dwFallbackValue))); };
+    static void SetPreviewImport_CPS3fadevalUsage(fadeval_usage dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImportsCPS3fadeval_usage, static_cast<DWORD>(dwNewValue)); };
+
+    static DWORD GetPreviewImport_CPS3fadeval(DWORD dwFallbackValue) { return GetDWORDValueForKeyName(c_prevPreviewImportsCPS3fadeval, dwFallbackValue); };
+    static void SetPreviewImport_CPS3fadeval(DWORD dwNewValue) { StoreDWORDValueForKeyName(c_prevPreviewImportsCPS3fadeval, dwNewValue); };
 
     // 0: extras/txt
     // 1: code/h

@@ -6,6 +6,7 @@
 #include "PreviewDlg.h"
 #include "ImgOutDlg.h"
 #include "PreviewImport.h"
+#include "PreviewImportMath.h"
 #include "RegProc.h"
 
 // CPreviewDlg dialog
@@ -66,10 +67,9 @@ BEGIN_MESSAGE_MAP(CPreviewDlg, CDialog)
     ON_COMMAND(ID_SETTINGS_SETBLINKCOLOR, &CPreviewDlg::OnSetBlinkCol)
     ON_COMMAND(ID_SETTINGS_SETBACKGROUNDIMAGE, &CPreviewDlg::OnSetBackgroundImage)
     ON_COMMAND(ID_SETTINGS_DROPISPALETTE, &CPreviewDlg::OnSetDropIsPalette)
+    
     ON_COMMAND(ID_SETTINGS_IMPORT_TRIM, &CPreviewDlg::OnSetTrimImportedPreviews)
-    ON_COMMAND(ID_SETTINGS_IMPORT_KAWAKS, &CPreviewDlg::OnSetImportWinKawaksFirst)
-    ON_COMMAND(ID_SETTINGS_IMPORT_FULLCPS3, &CPreviewDlg::OnSetImportUseFullCPS3)
-
+    ON_COMMAND(ID_SETTINGS_IMPORT_MATH, &CPreviewDlg::OnConfigurePreviewImportMath)
 
     ON_COMMAND(ID_ACC_ADDZOOM, &CPreviewDlg::AddZoom)
     ON_COMMAND(ID_ACC_SUBZOOM, &CPreviewDlg::SubZoom)
@@ -229,14 +229,10 @@ void CPreviewDlg::OnSetTrimImportedPreviews()
     m_ImgDisp.SetTrimImportedPreviews(!m_ImgDisp.GetTrimImportedPreviews());
 }
 
-void CPreviewDlg::OnSetImportWinKawaksFirst()
+void CPreviewDlg::OnConfigurePreviewImportMath()
 {
-    CRegProc::SetPreviewImport_WinKawaksFirst(!CRegProc::GetPreviewImport_WinKawaksFirst(FALSE));
-}
-
-void CPreviewDlg::OnSetImportUseFullCPS3()
-{
-    CRegProc::SetPreviewImport_UseFullCPS3(!CRegProc::GetPreviewImport_UseFullCPS3(FALSE));
+    CPreviewImportMathDlg mathSettingsDlg;
+    mathSettingsDlg.DoModal();
 }
 
 void CPreviewDlg::LoadSettings()
@@ -493,8 +489,6 @@ void CPreviewDlg::OnInitMenuPopup(CMenu* pPopupMenu, UINT nIndex, BOOL fSysMenu)
         }
 
         pPopupMenu->CheckMenuItem(ID_SETTINGS_IMPORT_TRIM, m_ImgDisp.GetTrimImportedPreviews() ? MF_CHECKED : MF_UNCHECKED);
-        pPopupMenu->CheckMenuItem(ID_SETTINGS_IMPORT_KAWAKS, CRegProc::GetPreviewImport_WinKawaksFirst(FALSE) ? MF_CHECKED : MF_UNCHECKED);
-        pPopupMenu->CheckMenuItem(ID_SETTINGS_IMPORT_FULLCPS3, CRegProc::GetPreviewImport_UseFullCPS3(FALSE) ? MF_CHECKED : MF_UNCHECKED);
     }
     else if (pSettMenu == pPopupMenu)
     {

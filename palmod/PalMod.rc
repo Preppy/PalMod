@@ -498,6 +498,38 @@ BEGIN
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,270,113,10
 END
 
+IDD_PREVIEWIMPORT_MATH DIALOGEX 0, 0, 367, 306
+STYLE DS_LOCALEDIT | DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Preview Import Math Settings"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,127,285,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,189,285,50,14
+    GROUPBOX        "CPS1, CPS2, and NeoGeo",IDC_STATIC,13,10,339,65
+    GROUPBOX        "CPS3",IDC_STATIC,13,83,339,197
+    EDITTEXT        IDC_PREVIEWMATH_CPS3_FADEVAL_VALUE,126,252,40,14,ES_AUTOHSCROLL
+    GROUPBOX        "fadeval",IDC_STATIC,28,154,314,119
+    LTEXT           "'fadeval' is a value that CPS3 can use to manipulate palette display to be lighter or darker.  So instead of a cycle of palettes, it just cycles fadeval up or down.  This means that screenshots won't match the ROM's palettes.",IDC_STATIC,35,166,298,28
+    LTEXT           "If we adjust the ROM palettes by applying the right fadeval, though, they should match any fadeval-tinted screenshots.",IDC_STATIC,35,196,297,20
+    CONTROL         "Try normal (MAME) math first",IDC_PREVIEWMATH_CPSx_MAME,
+                    "Button",BS_AUTORADIOBUTTON | WS_GROUP,25,25,164,10
+    CONTROL         "Try WinKawaks math first",IDC_PREVIEWMATH_CPSx_WINKAWAKS,
+                    "Button",BS_AUTORADIOBUTTON,25,39,161,10
+    CONTROL         "Try both: use best match",IDC_PREVIEWMATH_CPSx_USEBEST,
+                    "Button",BS_AUTORADIOBUTTON,25,54,165,10
+    CONTROL         "Try normal (MAME) math first",IDC_PREVIEWMATH_CPS3_MAME,
+                    "Button",BS_AUTORADIOBUTTON | WS_GROUP,25,99,168,10
+    CONTROL         "Try FBNeo math first",IDC_PREVIEWMATH_CPS3_FBNEO,"Button",BS_AUTORADIOBUTTON,25,115,120,10
+    CONTROL         "Try both: use best match",IDC_PREVIEWMATH_CPS3_USEBEST,
+                    "Button",BS_AUTORADIOBUTTON,25,131,120,10
+    CONTROL         "Don't use fadeval (normal display, no bright/dark wash applied)",IDC_PREVIEWMATH_CPS3_FADEVAL_OFF,
+                    "Button",BS_AUTORADIOBUTTON | WS_GROUP,36,220,239,10
+    CONTROL         "Try all fadevals (0, 0x40-0x7f), use best match.  THIS WILL BE SLOW!",IDC_PREVIEWMATH_CPS3_FADEVAL_FULL,
+                    "Button",BS_AUTORADIOBUTTON,36,237,249,10
+    CONTROL         "Try specific fadeval:",IDC_PREVIEWMATH_CPS3_FADEVAL_SPECIFIC,
+                    "Button",BS_AUTORADIOBUTTON,36,254,86,10
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -641,6 +673,14 @@ BEGIN
         RIGHTMARGIN, 304
         TOPMARGIN, 7
         BOTTOMMARGIN, 284
+    END
+
+    IDD_PREVIEWIMPORT_MATH, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 360
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 299
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -942,14 +982,10 @@ BEGIN
     BEGIN
         MENUITEM "Load Layout",                 ID_FILE_LOADSPRITE
         MENUITEM "Load Layout Advanced...",     ID_FILE_LOADSPRITECUSTOM
-        POPUP "Import Settings"
-        BEGIN
-            MENUITEM "Trim imported previews",      ID_SETTINGS_IMPORT_TRIM
-            MENUITEM "Use WinKawaks math first when importing CPS1/CPS2/NeoGeo screenshots", ID_SETTINGS_IMPORT_KAWAKS
-            MENUITEM "Use FBNeo math first when importing CPS3 screenshots", ID_SETTINGS_IMPORT_FULLCPS3
-        END
+        MENUITEM "Trim imported previews",      ID_SETTINGS_IMPORT_TRIM
+        MENUITEM "Math settings for CPS1/CPS2/NeoGeo/CPS3...", ID_SETTINGS_IMPORT_MATH
     END
-    POPUP "&Settings"
+    POPUP "Preview &Settings"
     BEGIN
         MENUITEM "Set Background Color",        ID_SETTINGS_SETBACKGROUNDCOLOR
         MENUITEM "Set Background Image",        ID_SETTINGS_SETBACKGROUNDIMAGE
@@ -1109,6 +1145,11 @@ BEGIN
 END
 
 IDD_PALETTEIMPORT AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_PREVIEWIMPORT_MATH AFX_DIALOG_LAYOUT
 BEGIN
     0
 END
